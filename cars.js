@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'dacia-duster-2019', type: 'car', brand: 'dacia', model: 'דאסטר', price: 39900,
+    year: 2019, hand: 3, km: 300000, engine: '1600 טורבו דיזל', gear: 'אוטומט', test: 'חודש 3',
+    extras: ['גיר אוטומט', 'מזגן מקפיא', 'מערכת מולטימדיה', 'ג׳אנטים מגנזיום'],
+    photos: ['dacia-duster-2019-1.jpg', 'dacia-duster-2019-2.jpg', 'dacia-duster-2019-3.jpg', 'dacia-duster-2019-4.jpg', 'dacia-duster-2019-5.jpg', 'dacia-duster-2019-6.jpg', 'dacia-duster-2019-7.jpg', 'dacia-duster-2019-8.jpg', 'dacia-duster-2019-9.jpg', 'dacia-duster-2019-10.jpg']
+  },
+  {
     id: 'dacia-duster', type: 'car', brand: 'dacia', model: 'דאסטר', price: 34900,
     year: 2018, hand: 1, km: 300000, engine: '1600 טורבו דיזל', gear: 'אוטומט', test: 'חודש 3',
     extras: ['גיר אוטומט', 'מערכת מולטימדיה', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום'],
