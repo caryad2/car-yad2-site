@@ -42,10 +42,11 @@ window.CARS = [
              'vw-scirocco-6.jpg', 'vw-scirocco-7.jpg', 'vw-scirocco-8.jpg', 'vw-scirocco-9.jpg', 'vw-scirocco-10.jpg']
   },
   {
-    id: 'kia-optima', type: 'car', brand: 'kia', model: 'אופטימה', price: 37900,
-    year: 2019, km: 240000, engine: '2000 טורבו דיזל',
-    extras: ['צורה חדשה', 'גג פנורמי כפול נפתח', 'מושבים חשמליים מעור בייסבול', 'פנסי לד'],
-    photos: ['kia-optima.jpg']
+    id: 'kia-optima', type: 'car', brand: 'kia', model: 'אופטימה PANORAMIC', price: 37900,
+    year: 2019, km: 240000, engine: '2000 טורבו דיזל', test: 'חודש 3',
+    extras: ['רמת גימור PANORAMIC', 'מושבי עור חשמליים', 'זכרונות במושבים', 'גג פנורמי כפול נפתח', 'שליטה מלאה מההגה', 'צורה חדשה', '4 מצבי נהיגה', 'ג׳אנטים מגנזיום'],
+    photos: ['kia-optima-1.jpg', 'kia-optima-2.jpg', 'kia-optima-3.jpg', 'kia-optima-4.jpg', 'kia-optima-5.jpg',
+             'kia-optima-6.jpg', 'kia-optima-7.jpg', 'kia-optima-8.jpg', 'kia-optima-9.jpg', 'kia-optima-10.jpg']
   },
   {
     id: 'mercedes-cls350', type: 'car', brand: 'mercedes', model: 'CLS350', price: 79900,
