@@ -15,9 +15,10 @@ window.BRANDS = {
 window.CARS = [
   {
     id: 'nissan-xtrail', type: 'car', brand: 'nissan', model: 'אקסטרייל TEKNA', price: 59900,
-    year: 2018, hand: 1, km: 120000, engine: '1600 טורבו דיזל',
-    extras: ['7 מקומות', 'חימום וקירור במושבים', 'גג פנורמי כפול נפתח'],
-    photos: ['nissan-xtrail.jpg']
+    year: 2018, hand: 1, km: 120000, engine: '1600 טורבו דיזל', test: 'חודש 4',
+    extras: ['רמת גימור TEKNA', '7 מקומות ישיבה', 'גג פנורמי נפתח', 'מושבי עור חשמליים', 'חימום וקירור במושבים', 'מערכת מולטימדיה'],
+    photos: ['nissan-xtrail-1.jpg', 'nissan-xtrail-2.jpg', 'nissan-xtrail-3.jpg', 'nissan-xtrail-4.jpg', 'nissan-xtrail-5.jpg',
+             'nissan-xtrail-6.jpg', 'nissan-xtrail-7.jpg', 'nissan-xtrail-8.jpg', 'nissan-xtrail-9.jpg', 'nissan-xtrail-10.jpg']
   },
   {
     id: 'hyundai-santafe', type: 'car', brand: 'hyundai', model: 'סנטה פה EXECUTIVE', price: 13900,
