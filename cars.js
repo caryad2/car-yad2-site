@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'suzuki-vitara-2015', type: 'car', brand: 'suzuki', model: 'ויטרה GLX', price: 39900,
+    year: 2015, hand: 2, km: 164000, engine: '1600', gear: 'אוטומט',
+    extras: ['רמת גימור GLX', 'שליטה מלאה מההגה', 'שיפטרים להעברת הילוכים', 'ג׳אנטים מגנזיום'],
+    photos: ['suzuki-vitara-2015-1.jpg', 'suzuki-vitara-2015-2.jpg', 'suzuki-vitara-2015-3.jpg', 'suzuki-vitara-2015-4.jpg', 'suzuki-vitara-2015-5.jpg', 'suzuki-vitara-2015-6.jpg', 'suzuki-vitara-2015-7.jpg', 'suzuki-vitara-2015-8.jpg', 'suzuki-vitara-2015-9.jpg', 'suzuki-vitara-2015-10.jpg']
+  },
+  {
     id: 'dacia-duster-2019', type: 'car', brand: 'dacia', model: 'דאסטר', price: 39900,
     year: 2019, hand: 3, km: 300000, engine: '1600 טורבו דיזל', gear: 'אוטומט', test: 'חודש 3',
     extras: ['גיר אוטומט', 'מזגן מקפיא', 'מערכת מולטימדיה', 'ג׳אנטים מגנזיום'],
