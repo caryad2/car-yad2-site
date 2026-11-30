@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'subaru-impreza', type: 'car', brand: 'subaru', model: 'אימפרזה', price: 14900,
+    year: 2015, hand: 3, km: 200000, engine: '1600', gear: 'אוטומט', test: 'חודש 4',
+    extras: ['מערכת מולטימדיה', 'ריפודים חדשים'],
+    photos: ['subaru-impreza-1.jpg', 'subaru-impreza-2.jpg', 'subaru-impreza-3.jpg', 'subaru-impreza-4.jpg', 'subaru-impreza-5.jpg', 'subaru-impreza-6.jpg', 'subaru-impreza-7.jpg', 'subaru-impreza-8.jpg']
+  },
+  {
     id: 'audi-tt', type: 'car', brand: 'audi', model: 'TT S-LINE', price: 57900,
     km: 200000, engine: '2000 טורבו', drive: '2X4', test: 'חודש 6',
     tag: 'סטייג׳ 3',
