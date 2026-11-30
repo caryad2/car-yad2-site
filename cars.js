@@ -32,10 +32,12 @@ window.CARS = [
     photos: ['hyundai-i30.jpg']
   },
   {
-    id: 'vw-scirocco', type: 'car', brand: 'vw', model: 'שירוקו', price: 34900,
-    year: 2009, km: 150000, engine: '1400', tag: 'הכי נדירה בארץ',
-    extras: ['160 כ״ס ברישיון', 'סטייג׳ 1', 'מערכת אגזוזים', 'קיט GTS'],
-    photos: ['vw-scirocco.jpg']
+    id: 'vw-scirocco', type: 'car', brand: 'vw', model: 'שירוקו', price: 33900,
+    year: 2009, km: 150000, engine: '1400', gear: 'אוטומט', color: 'ירוק מיוחד', test: 'חודש 4',
+    tag: 'הכי נדירה בארץ',
+    extras: ['160 כ״ס ברישיון', 'מערכת אגזוזים', 'קויילוברים', 'ג׳אנטים מגנזיום', 'טמבונים GTS', 'ספוילר', 'מערכת מולטימדיה'],
+    photos: ['vw-scirocco-1.jpg', 'vw-scirocco-2.jpg', 'vw-scirocco-3.jpg', 'vw-scirocco-4.jpg', 'vw-scirocco-5.jpg',
+             'vw-scirocco-6.jpg', 'vw-scirocco-7.jpg', 'vw-scirocco-8.jpg', 'vw-scirocco-9.jpg', 'vw-scirocco-10.jpg']
   },
   {
     id: 'kia-optima', type: 'car', brand: 'kia', model: 'אופטימה', price: 37900,
