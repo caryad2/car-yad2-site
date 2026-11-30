@@ -71,9 +71,10 @@ window.CARS = [
              'peugeot508-6.jpg', 'peugeot508-7.jpg', 'peugeot508-8.jpg', 'peugeot508-9.jpg', 'peugeot508-10.jpg']
   },
   {
-    id: 'bmw520', type: 'car', brand: 'bmw', model: '520', price: 79900,
-    year: 2012, km: 200000, engine: '2000 טורבו',
-    extras: ['קיט שינוי צורה 2024', 'פנסי לייזר', 'מושבי עור חשמליים', 'גג פנורמי'],
-    photos: ['bmw520.jpg']
+    id: 'bmw520', type: 'car', brand: 'bmw', model: '520 PERFORMANCE', price: 79900,
+    year: 2012, hand: 6, km: 200000, engine: '2000 טווין טורבו', test: 'חודש 4',
+    extras: ['רמת גימור PERFORMANCE', 'קיט שינוי צורה ל-2024', 'מושבים חשמליים', 'סאנרוף – גג נפתח', 'מערכת אגזוזים על שלט', 'פנסי לייזר', 'פנסי לד מאחור', 'ג׳אנטים מגנזיום'],
+    photos: ['bmw520-1.jpg', 'bmw520-2.jpg', 'bmw520-3.jpg', 'bmw520-4.jpg', 'bmw520-5.jpg',
+             'bmw520-6.jpg', 'bmw520-7.jpg', 'bmw520-8.jpg', 'bmw520-9.jpg', 'bmw520-10.jpg']
   }
 ];
