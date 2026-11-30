@@ -55,9 +55,10 @@ window.CARS = [
   },
   {
     id: 'mazda3', type: 'car', brand: 'mazda', model: '3 SPIRIT', price: 69900,
-    year: 2020, engine: '2000',
-    extras: ['צורה חדשה', 'ג׳אנטים מגנזיום חתך נמוך', 'מערכת מולטימדיה', '3 מצבי נהיגה', 'שליטה מלאה מההגה'],
-    photos: ['mazda3.jpg']
+    year: 2020, engine: '2000', test: 'חודש 3',
+    extras: ['רמת גימור SPIRIT', 'צורה חדשה', 'פנסי לד', 'ג׳אנטים OZ מגנזיום', 'גג נפתח', '3 מצבי נהיגה', 'מערכת מולטימדיה', 'לוח שעונים דיגיטלי'],
+    photos: ['mazda3-1.jpg', 'mazda3-2.jpg', 'mazda3-3.jpg', 'mazda3-4.jpg', 'mazda3-5.jpg',
+             'mazda3-6.jpg', 'mazda3-7.jpg', 'mazda3-8.jpg', 'mazda3-9.jpg', 'mazda3-10.jpg']
   },
   {
     id: 'peugeot508', type: 'car', brand: 'peugeot', model: '508 GT', price: 49900,
