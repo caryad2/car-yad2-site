@@ -51,9 +51,10 @@ window.CARS = [
   },
   {
     id: 'mercedes-cls350', type: 'car', brand: 'mercedes', model: 'CLS350', price: 79900,
-    year: 2013, engine: '3500', drive: 'הנעה אחורית',
-    extras: ['יבוא אישי', 'מושבי עור חשמליים', 'גג נפתח'],
-    photos: ['mercedes-cls350.jpg']
+    year: 2013, km: 250000, engine: '3500', drive: 'הנעה אחורית', test: 'חודש 3',
+    extras: ['יבוא אישי', '3 מצבי נהיגה', 'מושבים חשמליים מעור', 'חימום וקירור במושבים', '4 מקומות ישיבה', 'ג׳אנטים מגנזיום AMG'],
+    photos: ['mercedes-cls350-1.jpg', 'mercedes-cls350-2.jpg', 'mercedes-cls350-3.jpg', 'mercedes-cls350-4.jpg', 'mercedes-cls350-5.jpg',
+             'mercedes-cls350-6.jpg', 'mercedes-cls350-7.jpg', 'mercedes-cls350-8.jpg', 'mercedes-cls350-9.jpg', 'mercedes-cls350-10.jpg']
   },
   {
     id: 'mazda3', type: 'car', brand: 'mazda', model: '3 SPIRIT', price: 69900,
