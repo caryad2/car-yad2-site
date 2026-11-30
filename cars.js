@@ -20,10 +20,11 @@ window.CARS = [
     photos: ['nissan-xtrail.jpg']
   },
   {
-    id: 'hyundai-santafe', type: 'car', brand: 'hyundai', model: 'סנטה פה', price: 13900,
-    year: 2008, km: 200000, engine: '2700 בנזין', drive: '4X4',
-    extras: ['7 מקומות', 'סאנרוף נפתח', 'מושבים חשמליים', 'מערכת מולטימדיה'],
-    photos: ['hyundai-santafe.jpg']
+    id: 'hyundai-santafe', type: 'car', brand: 'hyundai', model: 'סנטה פה EXECUTIVE', price: 13900,
+    year: 2008, hand: 2, km: 200000, engine: '2700 בנזין', drive: '4X4 עם נעילה', test: 'חודש 3',
+    extras: ['רמת גימור EXECUTIVE – הכי מפואר', '7 מקומות', 'כסאות חשמליים', 'מזגן מפוצל', 'סאנרוף', 'שליטה מלאה מההגה', 'מערכת מולטימדיה'],
+    photos: ['hyundai-santafe-1.jpg', 'hyundai-santafe-2.jpg', 'hyundai-santafe-3.jpg', 'hyundai-santafe-4.jpg', 'hyundai-santafe-5.jpg',
+             'hyundai-santafe-6.jpg', 'hyundai-santafe-7.jpg', 'hyundai-santafe-8.jpg', 'hyundai-santafe-9.jpg', 'hyundai-santafe-10.jpg']
   },
   {
     id: 'hyundai-i30', type: 'car', brand: 'hyundai', model: 'i30 פרימיום', price: 17900,
