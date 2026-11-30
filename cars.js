@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'suzuki-vitara', type: 'car', brand: 'suzuki', model: 'ויטרה', price: 34900,
+    year: 1990, engine: '1600 של בלאנו', gear: 'ידני', drive: '4X4 עם נעילות', color: 'מדברי – רפטור נגד שריטות', test: 'חודשיים',
+    extras: ['4X4 עם נעילות', 'שנורקל נשם', 'צבע מדברי רפטור נגד שריטות', 'מנוע 1600 של בלאנו'],
+    photos: ['suzuki-vitara-1.jpg', 'suzuki-vitara-2.jpg', 'suzuki-vitara-3.jpg', 'suzuki-vitara-4.jpg', 'suzuki-vitara-5.jpg', 'suzuki-vitara-6.jpg', 'suzuki-vitara-7.jpg', 'suzuki-vitara-8.jpg', 'suzuki-vitara-9.jpg']
+  },
+  {
     id: 'kia-sportage', type: 'car', brand: 'kia', model: 'ספורטאז׳ URBAN', price: 59900,
     year: 2019, hand: 2, km: 138000, engine: '2000', gear: 'אוטומט', test: 'חודש 2',
     extras: ['רמת גימור URBAN', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום', 'מערכת מולטימדיה'],
