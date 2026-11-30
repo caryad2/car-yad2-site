@@ -9,10 +9,16 @@ window.BRANDS = {
   toyota: 'טויוטה', skoda: 'סקודה', honda: 'הונדה', yamaha: 'ימאהה',
   suzuki: 'סוזוקי', mitsubishi: 'מיצובישי', seat: 'סיאט', audi: 'אאודי',
   chevrolet: 'שברולט', ford: 'פורד', renault: 'רנו', citroen: 'סיטרואן',
-  opel: 'אופל', alfa: 'אלפא רומיאו', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
+  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
 };
 
 window.CARS = [
+  {
+    id: 'dacia-duster', type: 'car', brand: 'dacia', model: 'דאסטר', price: 34900,
+    year: 2018, hand: 1, km: 300000, engine: '1600 טורבו דיזל', gear: 'אוטומט', test: 'חודש 3',
+    extras: ['גיר אוטומט', 'מערכת מולטימדיה', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום'],
+    photos: ['dacia-duster-1.jpg', 'dacia-duster-2.jpg', 'dacia-duster-3.jpg', 'dacia-duster-4.jpg', 'dacia-duster-5.jpg', 'dacia-duster-6.jpg', 'dacia-duster-7.jpg', 'dacia-duster-8.jpg', 'dacia-duster-9.jpg', 'dacia-duster-10.jpg']
+  },
   {
     id: 'suzuki-vitara', type: 'car', brand: 'suzuki', model: 'ויטרה', price: 34900,
     year: 1990, engine: '1600 של בלאנו', gear: 'ידני', drive: '4X4 עם נעילות', color: 'מדברי – רפטור נגד שריטות', test: 'חודשיים',
