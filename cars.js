@@ -9,10 +9,18 @@ window.BRANDS = {
   toyota: 'טויוטה', skoda: 'סקודה', honda: 'הונדה', yamaha: 'ימאהה',
   suzuki: 'סוזוקי', mitsubishi: 'מיצובישי', seat: 'סיאט', audi: 'אאודי',
   chevrolet: 'שברולט', ford: 'פורד', renault: 'רנו', citroen: 'סיטרואן',
-  opel: 'אופל', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
+  opel: 'אופל', alfa: 'אלפא רומיאו', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
 };
 
 window.CARS = [
+  {
+    id: 'alfa-giulietta', type: 'car', brand: 'alfa', model: 'ג׳ולייטה QV MONZA', price: 37900,
+    year: 2014, km: 105000, engine: '1750 טורבו', gear: 'אוטומט', test: 'חודש 3',
+    tag: 'תלתן ירוק',
+    extras: ['240 כ״ס', 'רמת גימור QV MONZA', 'מושבי אלקנטרה ועור', '3 מצבי נהיגה', 'ג׳אנטים מגנזיום', 'שליטה מלאה מההגה', 'שיפטרים להעברת הילוכים', 'תאורת אווירה', 'מערכת שמע מטורפת'],
+    photos: ['alfa-giulietta-1.jpg', 'alfa-giulietta-2.jpg', 'alfa-giulietta-3.jpg', 'alfa-giulietta-4.jpg', 'alfa-giulietta-5.jpg',
+             'alfa-giulietta-6.jpg', 'alfa-giulietta-7.jpg', 'alfa-giulietta-8.jpg', 'alfa-giulietta-9.jpg', 'alfa-giulietta-10.jpg']
+  },
   {
     id: 'nissan-xtrail', type: 'car', brand: 'nissan', model: 'אקסטרייל TEKNA', price: 59900,
     year: 2018, hand: 1, km: 120000, engine: '1600 טורבו דיזל', test: 'חודש 4',
