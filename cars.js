@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'suzuki-grand-vitara', type: 'car', brand: 'suzuki', model: 'גראנד ויטרה JLX-E', price: 44900,
+    year: 2015, km: 250000, engine: '2400', gear: 'אוטומט', drive: '4X4 עם נעילות', color: 'רפטור שחור נגד שריטות', test: 'חודש 6',
+    extras: ['רמת גימור JLX-E', '168 כ״ס', 'תפירה חדשה לכל המושבים מעור', 'צבע רפטור שחור נגד שריטות', 'מערכת מולטימדיה', 'בר לד', '4X4 עם נעילות'],
+    photos: ['suzuki-grand-vitara-1.jpg', 'suzuki-grand-vitara-2.jpg', 'suzuki-grand-vitara-3.jpg', 'suzuki-grand-vitara-4.jpg', 'suzuki-grand-vitara-5.jpg', 'suzuki-grand-vitara-6.jpg', 'suzuki-grand-vitara-7.jpg', 'suzuki-grand-vitara-8.jpg', 'suzuki-grand-vitara-9.jpg', 'suzuki-grand-vitara-10.jpg']
+  },
+  {
     id: 'suzuki-vitara-2015', type: 'car', brand: 'suzuki', model: 'ויטרה GLX', price: 39900,
     year: 2015, hand: 2, km: 164000, engine: '1600', gear: 'אוטומט',
     extras: ['רמת גימור GLX', 'שליטה מלאה מההגה', 'שיפטרים להעברת הילוכים', 'ג׳אנטים מגנזיום'],
