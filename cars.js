@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'audi-a6', type: 'car', brand: 'audi', model: 'A6 PREMIUM', price: 24900,
+    year: 2011, km: 230000, engine: '2000 טורבו', test: 'חודשיים',
+    extras: ['רמת גימור PREMIUM', 'מערכת מולטימדיה', '5 מצבי נהיגה', 'מושבי עור חשמליים', 'סאנרוף', 'מערכת שמע BOSE', 'שליטה מלאה מההגה', 'פנסי DRL', 'ג׳אנטים מגנזיום'],
+    photos: ['audi-a6-1.jpg', 'audi-a6-2.jpg', 'audi-a6-3.jpg', 'audi-a6-4.jpg', 'audi-a6-5.jpg', 'audi-a6-6.jpg', 'audi-a6-7.jpg', 'audi-a6-8.jpg', 'audi-a6-9.jpg', 'audi-a6-10.jpg']
+  },
+  {
     id: 'vw-polo-gti', type: 'car', brand: 'vw', model: 'פולו GTI', price: 34900,
     year: 2012, hand: 1, km: 180000, engine: '1400 טווין טורבו', gear: 'אוטומט', test: 'חודש 4',
     tag: 'GTI',
