@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'renault-grand-coupe', type: 'car', brand: 'renault', model: 'גראנד קופה', price: 32900,
+    year: 2019, hand: 1, km: 300000, engine: '1500 טורבו דיזל', test: 'חודש 3',
+    extras: ['מערכת מולטימדיה', 'תאורת אווירה', '5 מצבי נהיגה', 'מושבים חצי עור חצי אלקנטרה', 'ג׳אנטים מגנזיום'],
+    photos: ['renault-grand-coupe-1.jpg', 'renault-grand-coupe-2.jpg', 'renault-grand-coupe-3.jpg', 'renault-grand-coupe-4.jpg', 'renault-grand-coupe-5.jpg', 'renault-grand-coupe-6.jpg', 'renault-grand-coupe-7.jpg', 'renault-grand-coupe-8.jpg', 'renault-grand-coupe-9.jpg', 'renault-grand-coupe-10.jpg']
+  },
+  {
     id: 'audi-a6', type: 'car', brand: 'audi', model: 'A6 PREMIUM', price: 24900,
     year: 2011, km: 230000, engine: '2000 טורבו', test: 'חודשיים',
     extras: ['רמת גימור PREMIUM', 'מערכת מולטימדיה', '5 מצבי נהיגה', 'מושבי עור חשמליים', 'סאנרוף', 'מערכת שמע BOSE', 'שליטה מלאה מההגה', 'פנסי DRL', 'ג׳אנטים מגנזיום'],
