@@ -14,6 +14,13 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'vw-polo-gti', type: 'car', brand: 'vw', model: 'פולו GTI', price: 34900,
+    year: 2012, hand: 1, km: 180000, engine: '1400 טווין טורבו', gear: 'אוטומט', test: 'חודש 4',
+    tag: 'GTI',
+    extras: ['רמת גימור GTI PERFORMANCE', '200 כ״ס', 'דגם קופה 2 דלתות', 'גג פנורמי נפתח', 'גיר אוטומט', 'ג׳אנטים מגנזיום', 'מערכת מולטימדיה אנדרואיד', 'שיפטרים בהגה', 'שליטה מלאה מההגה'],
+    photos: ['vw-polo-gti-1.jpg', 'vw-polo-gti-2.jpg', 'vw-polo-gti-3.jpg', 'vw-polo-gti-4.jpg', 'vw-polo-gti-5.jpg', 'vw-polo-gti-6.jpg', 'vw-polo-gti-7.jpg', 'vw-polo-gti-8.jpg', 'vw-polo-gti-9.jpg', 'vw-polo-gti-10.jpg']
+  },
+  {
     id: 'suzuki-grand-vitara', type: 'car', brand: 'suzuki', model: 'גראנד ויטרה JLX-E', price: 44900,
     year: 2015, km: 250000, engine: '2400', gear: 'אוטומט', drive: '4X4 עם נעילות', color: 'רפטור שחור נגד שריטות', test: 'חודש 6',
     extras: ['רמת גימור JLX-E', '168 כ״ס', 'תפירה חדשה לכל המושבים מעור', 'צבע רפטור שחור נגד שריטות', 'מערכת מולטימדיה', 'בר לד', '4X4 עם נעילות'],
