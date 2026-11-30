@@ -24,6 +24,19 @@
     return e;
   };
   var $ = function (id) { return document.getElementById(id); };
+  // מדידת פניות ב-GoatCounter (פועל רק אחרי שהסקריפט של GoatCounter נטען)
+  var track = function (path, title) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title || path, event: true }); } catch (e) {}
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    var car = a.getAttribute('data-car');
+    if (h.indexOf('wa.me') > -1) track(car ? 'פנייה-וואטסאפ/' + car : 'פנייה-וואטסאפ/כללי', car ? 'וואטסאפ על ' + car : 'וואטסאפ כללי');
+    else if (h.indexOf('tel:') === 0) track('פנייה-טלפון', 'לחיצה על התקשרו');
+    else if (h.indexOf('waze.com') > -1 || h.indexOf('google.com/maps') > -1) track('ניווט-למגרש', 'ניווט למגרש');
+  });
 
   function render() {
     var t = state.type;
@@ -80,7 +93,7 @@
           el('p', { 'class': 'features', text: (c.extras || []).join(' · ') }),
           el('div', { 'class': 'card-foot' }, [
             el('strong', { 'class': 'price', text: c.sold ? 'נמכר' : '₪' + fmtNum(c.price) }),
-            c.sold ? null : el('a', { 'class': 'btn btn-dark', href: waFor(c), target: '_blank', rel: 'noopener', text: 'מעוניין/ת' })
+            c.sold ? null : el('a', { 'class': 'btn btn-dark', href: waFor(c), 'data-car': c.name, target: '_blank', rel: 'noopener', text: 'מעוניין/ת' })
           ])
         ])
       ]));
@@ -88,7 +101,7 @@
     $('empty').hidden = shown.length > 0;
   }
 
-  function openCar(id) { state.open = id; state.photo = 0; renderModal(); $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus(); }
+  function openCar(id) { var oc = CARS.find(function (x) { return x.id === id; }); if (oc) track('צפייה-ברכב/' + oc.name, 'צפייה ב' + oc.name); state.open = id; state.photo = 0; renderModal(); $('modal').hidden = false; document.body.style.overflow = 'hidden'; $('mClose').focus(); }
   function closeCar() { state.open = null; $('modal').hidden = true; document.body.style.overflow = ''; }
 
   function renderModal() {
@@ -115,6 +128,7 @@
     var ex = $('mExtras'); ex.innerHTML = '';
     (c.extras || []).forEach(function (x) { ex.appendChild(el('li', { text: x })); });
     $('mWa').href = waFor(c);
+    $('mWa').setAttribute('data-car', c.name);
   }
 
   $('clearBrand').addEventListener('click', function () { state.brand = null; render(); });
@@ -132,6 +146,7 @@
   $('leadForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target;
+    track('פנייה-טופס', 'שליחת טופס פרטים');
     var txt = 'היי, השארתי פרטים באתר:\nשם: ' + f.name.value + '\nטלפון: ' + f.phone.value + (f.msg.value ? '\nמחפש/ת: ' + f.msg.value : '');
     window.open(WA + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
   });
