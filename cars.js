@@ -64,9 +64,10 @@ window.CARS = [
   },
   {
     id: 'peugeot508', type: 'car', brand: 'peugeot', model: '508 GT', price: 49900,
-    year: 2020, hand: 2, engine: '1600 טורבו',
-    extras: ['מושבי עור חשמליים', 'גג פנורמי נפתח', 'מחירון 85'],
-    photos: ['peugeot508.jpg']
+    year: 2020, hand: 2, km: 140000, engine: '1600 טורבו', gear: 'אוטומט', test: '7 חודשים',
+    extras: ['מערכת מולטימדיה', 'שליטה מלאה מההגה', '5 מצבי נהיגה', 'מושבים חשמליים', 'בקרת שיוט', 'ג׳אנטים מגנזיום', 'חלון בגג'],
+    photos: ['peugeot508-1.jpg', 'peugeot508-2.jpg', 'peugeot508-3.jpg', 'peugeot508-4.jpg', 'peugeot508-5.jpg',
+             'peugeot508-6.jpg', 'peugeot508-7.jpg', 'peugeot508-8.jpg', 'peugeot508-9.jpg', 'peugeot508-10.jpg']
   },
   {
     id: 'bmw520', type: 'car', brand: 'bmw', model: '520', price: 79900,
