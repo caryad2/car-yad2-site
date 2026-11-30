@@ -1,0 +1,70 @@
+// ===== מלאי הרכבים של קאר יד 2 =====
+// כל רכב הוא בלוק אחד. כדי להוריד רכב שנמכר: מוחקים את הבלוק שלו.
+// sold: true משאיר את הרכב באתר עם תגית "נמכר".
+// photos: רשימת תמונות מתוך התיקייה images/cars (הראשונה מופיעה בכרטיס).
+
+window.BRANDS = {
+  nissan: 'ניסאן', hyundai: 'יונדאי', vw: 'פולקסווגן', kia: 'קיה',
+  mercedes: 'מרצדס', mazda: 'מאזדה', peugeot: 'פיג׳ו', bmw: 'ב.מ.וו',
+  toyota: 'טויוטה', skoda: 'סקודה', honda: 'הונדה', yamaha: 'ימאהה',
+  suzuki: 'סוזוקי', mitsubishi: 'מיצובישי', seat: 'סיאט', audi: 'אאודי',
+  chevrolet: 'שברולט', ford: 'פורד', renault: 'רנו', citroen: 'סיטרואן',
+  opel: 'אופל', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
+};
+
+window.CARS = [
+  {
+    id: 'nissan-xtrail', type: 'car', brand: 'nissan', model: 'אקסטרייל TEKNA', price: 59900,
+    year: 2018, hand: 1, km: 120000, engine: '1600 טורבו דיזל',
+    extras: ['7 מקומות', 'חימום וקירור במושבים', 'גג פנורמי כפול נפתח'],
+    photos: ['nissan-xtrail.jpg']
+  },
+  {
+    id: 'hyundai-santafe', type: 'car', brand: 'hyundai', model: 'סנטה פה', price: 13900,
+    year: 2008, km: 200000, engine: '2700 בנזין', drive: '4X4',
+    extras: ['7 מקומות', 'סאנרוף נפתח', 'מושבים חשמליים', 'מערכת מולטימדיה'],
+    photos: ['hyundai-santafe.jpg']
+  },
+  {
+    id: 'hyundai-i30', type: 'car', brand: 'hyundai', model: 'i30 פרימיום', price: 17900,
+    year: 2013, km: 151000, engine: '1600', gear: 'אוטומט',
+    extras: ['גג פנורמי כפול', 'פנסי ערפל'],
+    photos: ['hyundai-i30.jpg']
+  },
+  {
+    id: 'vw-scirocco', type: 'car', brand: 'vw', model: 'שירוקו', price: 34900,
+    year: 2009, km: 150000, engine: '1400', tag: 'הכי נדירה בארץ',
+    extras: ['160 כ״ס ברישיון', 'סטייג׳ 1', 'מערכת אגזוזים', 'קיט GTS'],
+    photos: ['vw-scirocco.jpg']
+  },
+  {
+    id: 'kia-optima', type: 'car', brand: 'kia', model: 'אופטימה', price: 37900,
+    year: 2019, km: 240000, engine: '2000 טורבו דיזל',
+    extras: ['צורה חדשה', 'גג פנורמי כפול נפתח', 'מושבים חשמליים מעור בייסבול', 'פנסי לד'],
+    photos: ['kia-optima.jpg']
+  },
+  {
+    id: 'mercedes-cls350', type: 'car', brand: 'mercedes', model: 'CLS350', price: 79900,
+    year: 2013, engine: '3500', drive: 'הנעה אחורית',
+    extras: ['יבוא אישי', 'מושבי עור חשמליים', 'גג נפתח'],
+    photos: ['mercedes-cls350.jpg']
+  },
+  {
+    id: 'mazda3', type: 'car', brand: 'mazda', model: '3 SPIRIT', price: 69900,
+    year: 2020, engine: '2000',
+    extras: ['צורה חדשה', 'ג׳אנטים מגנזיום חתך נמוך', 'מערכת מולטימדיה', '3 מצבי נהיגה', 'שליטה מלאה מההגה'],
+    photos: ['mazda3.jpg']
+  },
+  {
+    id: 'peugeot508', type: 'car', brand: 'peugeot', model: '508 GT', price: 49900,
+    year: 2020, hand: 2, engine: '1600 טורבו',
+    extras: ['מושבי עור חשמליים', 'גג פנורמי נפתח', 'מחירון 85'],
+    photos: ['peugeot508.jpg']
+  },
+  {
+    id: 'bmw520', type: 'car', brand: 'bmw', model: '520', price: 79900,
+    year: 2012, km: 200000, engine: '2000 טורבו',
+    extras: ['קיט שינוי צורה 2024', 'פנסי לייזר', 'מושבי עור חשמליים', 'גג פנורמי'],
+    photos: ['bmw520.jpg']
+  }
+];
