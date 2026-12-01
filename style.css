@@ -172,3 +172,8 @@ a.card-link .card-body{display:flex}
 a.card-link .specs{display:flex}
 a.card-link .card-foot .btn{min-height:40px;padding:8px 16px;font-size:15px;border-radius:10px}
 @media (min-width:900px){.car-details{position:sticky;top:90px}}
+
+.about-list{margin:4px 0 18px}
+.about-list li{align-items:flex-start;font-size:17px;font-weight:400;line-height:1.6}
+.about-list li::before{margin-top:4px}
+.about-media{align-self:stretch;min-height:360px;height:auto}
