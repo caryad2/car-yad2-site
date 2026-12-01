@@ -9,10 +9,17 @@ window.BRANDS = {
   toyota: 'טויוטה', skoda: 'סקודה', honda: 'הונדה', yamaha: 'ימאהה',
   suzuki: 'סוזוקי', mitsubishi: 'מיצובישי', seat: 'סיאט', audi: 'אאודי',
   chevrolet: 'שברולט', ford: 'פורד', renault: 'רנו', citroen: 'סיטרואן',
-  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
+  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', cadillac: 'קדילאק', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
 };
 
 window.CARS = [
+  {
+    id: 'cadillac-ats', type: 'car', brand: 'cadillac', model: 'ATS PREMIUM', price: 38900,
+    year: 2013, engine: '2000 טורבו',
+    tag: 'סטייג׳ 1',
+    extras: ['רמת גימור PREMIUM', '272 כ״ס', 'סטייג׳ 1', 'ברקסים ברמבו', 'מושבים חשמליים מעור', 'חיישנים 360', 'מערכת מולטימדיה', '4 מצבי נהיגה'],
+    photos: ['cadillac-ats-1.jpg', 'cadillac-ats-2.jpg', 'cadillac-ats-3.jpg', 'cadillac-ats-4.jpg', 'cadillac-ats-5.jpg', 'cadillac-ats-6.jpg', 'cadillac-ats-7.jpg', 'cadillac-ats-8.jpg', 'cadillac-ats-9.jpg', 'cadillac-ats-10.jpg']
+  },
   {
     id: 'subaru-impreza', type: 'car', brand: 'subaru', model: 'אימפרזה', price: 14900,
     year: 2015, hand: 3, km: 200000, engine: '1600', gear: 'אוטומט', test: 'חודש 4',
