@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'infiniti-q50', type: 'car', brand: 'infiniti', model: 'Q50 PREMIUM', price: 34900,
+    year: 2014, km: 200000, engine: '2000 טורבו', drive: 'הנעה אחורית', test: 'חודש 3',
+    extras: ['רמת גימור PREMIUM', '211 כ״ס', 'גג נפתח', 'מושבי עור חשמליים', 'מערכת מולטימדיה', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום'],
+    photos: ['infiniti-q50-1.jpg', 'infiniti-q50-2.jpg', 'infiniti-q50-3.jpg', 'infiniti-q50-4.jpg', 'infiniti-q50-5.jpg', 'infiniti-q50-6.jpg', 'infiniti-q50-7.jpg', 'infiniti-q50-8.jpg', 'infiniti-q50-9.jpg', 'infiniti-q50-10.jpg']
+  },
+  {
     id: 'opel-corsa', type: 'car', brand: 'opel', model: 'קורסה ENJOY FIX', price: 19900,
     year: 2016, hand: '2 פרטי', km: 170000, engine: '1.4 טורבו', gear: 'אוטומט', test: 'חודש 6',
     tag: 'אחרי טיפול גדול',
