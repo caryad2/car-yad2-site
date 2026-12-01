@@ -301,7 +301,7 @@ INVENTORY = f'''<!doctype html>
       </div>
       <div class="tabs" role="group" aria-label="סינון לפי סוג" id="tabs"></div>
     </div>
-    <h2 class="sub">בחרו יצרן</h2>
+    <h2 class="sub">בחרו יצרן – לחיצה תפתח את כל הרכבים שלו</h2>
     <div class="brands" role="group" aria-label="סינון לפי יצרן" id="brands"></div>
     <div class="summary"><span id="summary"></span><button type="button" class="btn-small" id="clearBrand" hidden>הצג את כל היצרנים</button></div>
     <div class="grid" id="grid"></div>

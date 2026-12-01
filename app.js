@@ -97,16 +97,12 @@
         on: { click: function () { state.type = x[0]; render(); } } }));
     });
 
+    // משבצות מותגים – לחיצה פותחת את העמוד של המותג עם כל הרכבים שלו
     var brands = $('brands'); brands.innerHTML = '';
-    var tile = function (id, label, mark, count) {
-      return el('button', { type: 'button', 'aria-pressed': String(state.brand === id),
-        on: { click: function () { state.brand = id; render(); } } }, [
-        badge(id, mark), el('span', { 'class': 'bname', text: label })
-      ]);
-    };
-    brands.appendChild(tile(null, 'כל היצרנים', '★', byType.length));
-    Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).forEach(function (b) {
-      brands.appendChild(tile(b, BRANDS[b] || b, (BRANDS[b] || b).charAt(0), counts[b]));
+    Object.keys(counts).sort(function (a, b) { return (BRANDS[a] || a).localeCompare(BRANDS[b] || b, 'he'); }).forEach(function (b) {
+      brands.appendChild(el('a', { href: ROOT + 'brands/' + b + '/' }, [
+        badge(b, (BRANDS[b] || b).charAt(0)), el('span', { 'class': 'bname', text: BRANDS[b] || b })
+      ]));
     });
 
     $('summary').textContent = state.brand
