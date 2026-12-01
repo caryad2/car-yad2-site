@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'seat-leon-fr', type: 'car', brand: 'seat', model: 'לאון FR', price: 34900,
+    year: 2014, km: 230000, engine: '1400 טורבו', gear: 'ידני', test: 'חודש 4',
+    extras: ['רמת גימור FR', 'דגם קופה 2 דלתות', 'גג פנורמי נפתח', 'ג׳אנטים מגנזיום', 'מושבי עור ואלקנטרה', '4 מצבי נהיגה'],
+    photos: ['seat-leon-fr-1.jpg', 'seat-leon-fr-2.jpg', 'seat-leon-fr-3.jpg', 'seat-leon-fr-4.jpg', 'seat-leon-fr-5.jpg', 'seat-leon-fr-6.jpg', 'seat-leon-fr-7.jpg', 'seat-leon-fr-8.jpg', 'seat-leon-fr-9.jpg', 'seat-leon-fr-10.jpg']
+  },
+  {
     id: 'ktm-smc690', type: 'moto', brand: 'ktm', model: 'SMC 690', price: 32900,
     year: 2020, km: 35000, engine: '690', test: 'חודש 3',
     tag: 'רישיון A1',
