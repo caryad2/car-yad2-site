@@ -198,7 +198,7 @@ def brand_page(bid, cars):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(bn)} יד שנייה למכירה – {len(cars)} {word} | קאר יד 2 ראשון לציון</title>
+<title>{e(bn)} יד שנייה למכירה | קאר יד 2 ראשון לציון</title>
 <meta name="description" content="כל רכבי {e(bn)} יד שנייה שנמצאים עכשיו בקאר יד 2, שמוטקין 1 ראשון לציון. מימון, הוראת קבע מגיל 18, צ׳קים ואשראי בתשלומים.">
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{e(bn)} יד שנייה – קאר יד 2">
@@ -224,7 +224,7 @@ def brand_page(bid, cars):
 </header>
 <main class="wrap car-page">
   <nav class="crumbs" aria-label="פירורי לחם"><a href="../../">ראשי</a> › <a href="../../#about">מותגי רכבים</a> › <span>{e(bn)}</span></nav>
-  <div class="brand-hero">{logo}<div><h1>{e(bn)} יד שנייה</h1><p class="muted">{len(cars)} {word} של {e(bn)} במגרש עכשיו</p></div></div>
+  <div class="brand-hero">{logo}<div><h1>{e(bn)} יד שנייה</h1><p class="muted">כל רכבי {e(bn)} שנמצאים עכשיו במגרש</p></div></div>
   <div class="grid">{cards}</div>
   <section class="section">
     <h2 class="sub">מותגים נוספים במגרש</h2>
@@ -265,8 +265,8 @@ INVENTORY = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>כל הרכבים במגרש – {len(CARS)} כלי רכב יד שנייה | קאר יד 2 ראשון לציון</title>
-<meta name="description" content="כל המלאי של קאר יד 2: {len(CARS)} רכבים ואופנועים יד שנייה בשמוטקין 1, ראשון לציון. מימון, הוראת קבע מגיל 18, צ׳קים ואשראי בתשלומים.">
+<title>כל הרכבים במגרש – רכבים ואופנועים יד שנייה | קאר יד 2 ראשון לציון</title>
+<meta name="description" content="כל המלאי של קאר יד 2: רכבים ואופנועים יד שנייה בשמוטקין 1, ראשון לציון. מימון, הוראת קבע מגיל 18, צ׳קים ואשראי בתשלומים.">
 <link rel="canonical" href="{SITE}/inventory/">
 <meta property="og:title" content="כל הרכבים במגרש – קאר יד 2">
 <meta property="og:image" content="{SITE}/images/cars/{CARS[0]['photos'][0]}">

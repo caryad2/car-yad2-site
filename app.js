@@ -74,7 +74,6 @@
   var track15 = $('carousel');
   if (track15) {
     CARS.slice(0, 15).forEach(function (c) { track15.appendChild(makeCard(c)); });
-    var allCount = $('allCount'); if (allCount) allCount.textContent = CARS.length;
     var step = function () { var card = track15.querySelector('.card'); return card ? card.getBoundingClientRect().width + 20 : 300; };
     // בעברית (RTL) "הבא" זז שמאלה
     $('carNext').addEventListener('click', function () { track15.scrollBy({ left: -step(), behavior: 'smooth' }); });
@@ -102,7 +101,7 @@
     var tile = function (id, label, mark, count) {
       return el('button', { type: 'button', 'aria-pressed': String(state.brand === id),
         on: { click: function () { state.brand = id; render(); } } }, [
-        badge(id, mark), el('span', { 'class': 'bname', text: label }), el('span', { 'class': 'bcount', text: count + ' ' + unit })
+        badge(id, mark), el('span', { 'class': 'bname', text: label })
       ]);
     };
     brands.appendChild(tile(null, 'כל היצרנים', '★', byType.length));
@@ -111,8 +110,8 @@
     });
 
     $('summary').textContent = state.brand
-      ? 'מציג ' + shown.length + ' ' + unit + ' של ' + BRANDS[state.brand]
-      : 'מציג ' + shown.length + ' ' + unit + ' מכל היצרנים';
+      ? 'מציג ' + unit + ' של ' + BRANDS[state.brand]
+      : 'מציג ' + unit + ' מכל היצרנים';
     $('clearBrand').hidden = !state.brand;
 
     var grid = $('grid'); grid.innerHTML = '';
@@ -141,8 +140,7 @@
     Object.keys(bc).sort(function (a, b) { return (BRANDS[a] || a).localeCompare(BRANDS[b] || b, 'he'); }).forEach(function (b) {
       ab.appendChild(el('a', { href: ROOT + 'brands/' + b + '/' }, [
         badge(b, (BRANDS[b] || b).charAt(0)),
-        el('span', { 'class': 'bname', text: BRANDS[b] || b }),
-        el('span', { 'class': 'bcount', text: bc[b] + ' כלי רכב' })
+        el('span', { 'class': 'bname', text: BRANDS[b] || b })
       ]));
     });
   }
@@ -150,7 +148,6 @@
   // ===== לשונית "כל הרכבים שלנו" =====
   var allCars = $('allCars');
   if (allCars) {
-    $('carsCount').textContent = CARS.length;
     CARS.forEach(function (c) {
       allCars.appendChild(el('a', { 'class': 'mini', href: carUrl(c) }, [
         el('span', { 'class': 'mini-photo' }, [el('img', { src: c.photos[0], alt: c.name, loading: 'lazy' })]),
