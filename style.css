@@ -271,3 +271,29 @@ a.card-link .card-foot .btn{min-height:40px;padding:8px 16px;font-size:15px;bord
 
 .brands a{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f3f3f1;color:#111;border:1.5px solid #e2e2de}
 .brands a:hover{border-color:#111;color:#111}
+
+/* טופס קנייה / טרייד-אין */
+.svc .sell-open{margin-top:auto;align-self:flex-start;min-height:46px;padding:10px 20px;font-size:16px}
+.sell-dialog{max-width:620px;flex-direction:column;flex-wrap:nowrap;padding:24px;gap:6px;box-sizing:border-box}
+.sell-dialog>*,.sell-form>*{min-width:0;max-width:100%}
+.sell-dialog .d-head h2{font-size:26px;font-weight:900}
+.sell-lead{margin:0 0 6px}
+.sell-mode{display:flex;flex-wrap:wrap;gap:8px}
+.sell-mode label{flex:1 1 220px;flex-direction:row!important;align-items:center;gap:8px!important;background:#f3f3f1;border:1.5px solid #e2e2de;border-radius:12px;padding:12px 14px;color:#111!important;font-weight:500;cursor:pointer}
+.sell-mode label:has(input:checked){border-color:#111;background:#fff}
+.sell-mode input{width:18px;height:18px;accent-color:#111}
+.sell-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photo-slot{position:relative;aspect-ratio:4/3;border:2px dashed #cfcfca;border-radius:14px;background:#f3f3f1;display:flex!important;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;color:#111!important}
+.photo-slot:hover{border-color:#111}
+.photo-slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ph-empty{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:16px;pointer-events:none}
+.ph-empty small{font-weight:400;color:#555;font-size:13px}
+.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sell-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sell-form input,.sell-form textarea{padding:12px}
+.sell-error{margin:0;color:#b42318;font-weight:700}
+.sell-note{margin:0;font-size:15px}
+@media (max-width:560px){.sell-dialog{padding:18px}.sell-grid{grid-template-columns:1fr 1fr;gap:10px}}
+.sell-form [hidden]{display:none!important}
+.sell-form input:not([type=radio]):not([type=file]),.sell-form textarea{width:100%;min-width:0;box-sizing:border-box}
+.sell-grid>label{min-width:0}

@@ -113,11 +113,13 @@
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h13"/><path d="M12 7l5 5-5 5"/><path d="M21 5v14"/></svg>
         <h3>קנייה</h3>
         <p>רוצים למכור את הרכב? שלחו פרטים ותמונות ונחזור עם הצעה.</p>
+        <button type="button" class="btn btn-dark sell-open" data-mode="sell">שלחו לנו את הרכב</button>
       </div>
       <div class="svc">
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg>
         <h3>טרייד-אין</h3>
         <p>מקבלים את הרכב הישן שלכם כחלק מהעסקה על רכב מהמגרש.</p>
+        <button type="button" class="btn btn-dark sell-open" data-mode="trade">בדיקת טרייד-אין</button>
       </div>
     </div>
   </section>
@@ -213,10 +215,46 @@
   </div>
 </footer>
 
+
+<div class="modal" id="sellModal" hidden>
+  <div class="dialog sell-dialog" role="dialog" aria-modal="true" aria-labelledby="sellTitle">
+    <div class="d-head">
+      <h2 id="sellTitle">שלחו לנו את הרכב</h2>
+      <button type="button" class="close" id="sellClose" aria-label="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="muted sell-lead">ממלאים פרטים, מצרפים 2 תמונות ושולחים לנו בוואטסאפ. נחזור אליכם עם הצעה.</p>
+    <form id="sellForm" class="form sell-form" novalidate>
+      <div class="sell-mode" role="radiogroup" aria-label="סוג הפנייה">
+        <label><input type="radio" name="mode" value="sell" checked> קנייה – אני רוצה למכור</label>
+        <label><input type="radio" name="mode" value="trade"> טרייד-אין – להחליף ברכב מהמגרש</label>
+      </div>
+      <div class="sell-photos">
+        <label class="photo-slot"><input type="file" name="photo1" accept="image/*"><span class="ph-empty">+ תמונה 1<small>חזית / צד</small></span><img alt="" hidden></label>
+        <label class="photo-slot"><input type="file" name="photo2" accept="image/*"><span class="ph-empty">+ תמונה 2<small>פנים / לוח שעונים</small></span><img alt="" hidden></label>
+      </div>
+      <div class="sell-grid">
+        <label>יצרן ודגם *<input type="text" name="car" required placeholder="למשל: מאזדה 3"></label>
+        <label>שנת ייצור<input type="text" name="year" inputmode="numeric" placeholder="2018"></label>
+        <label>קילומטראז׳<input type="text" name="km" inputmode="numeric" placeholder="120,000"></label>
+        <label>יד<input type="text" name="hand" inputmode="numeric" placeholder="2"></label>
+        <label>מחיר מבוקש (₪) *<input type="text" name="price" inputmode="numeric" required placeholder="45,000"></label>
+        <label>טלפון *<input type="tel" name="phone" required placeholder="050-0000000"></label>
+      </div>
+      <label class="trade-only" hidden>איזה רכב מהמגרש מעניין אתכם?<input type="text" name="want" placeholder="למשל: קיה ספורטאז׳"></label>
+      <label>שם<input type="text" name="name"></label>
+      <label>פרטים נוספים<textarea name="notes" rows="2" placeholder="מצב הרכב, טסט, תוספות..."></textarea></label>
+      <p class="sell-error" id="sellError" role="alert" hidden></p>
+      <button type="submit" class="btn btn-dark">שליחה בוואטסאפ</button>
+      <p class="muted sell-note" id="sellNote" hidden></p>
+    </form>
+  </div>
+</div>
+
 <script src="cars.js"></script>
 <script src="brand-logos.js"></script>
 <script src="app.js"></script>
 <script src="menu.js"></script>
+<script src="sell.js"></script>
 <script data-goatcounter="https://caryad2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
