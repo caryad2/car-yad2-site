@@ -14,6 +14,13 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'hyundai-sonata', type: 'car', brand: 'hyundai', model: 'סונטה LIMITED היברידית', price: 39900,
+    year: 2017, hand: 2, km: 80000, engine: '2000 היברידי', test: 'חודש 10',
+    tag: 'מנוע חדש',
+    extras: ['רמת גימור LIMITED', 'מנוע חדש – 80 אלף ק״מ', 'מושבי עור', 'מושבים חשמליים', 'גג פנורמי כפול נפתח', 'שליטה מלאה מההגה', '4 מצבי נהיגה'],
+    photos: ['hyundai-sonata-1.jpg', 'hyundai-sonata-2.jpg', 'hyundai-sonata-3.jpg', 'hyundai-sonata-4.jpg', 'hyundai-sonata-5.jpg', 'hyundai-sonata-6.jpg', 'hyundai-sonata-7.jpg', 'hyundai-sonata-8.jpg', 'hyundai-sonata-9.jpg', 'hyundai-sonata-10.jpg']
+  },
+  {
     id: 'vw-scirocco-orange', type: 'car', brand: 'vw', model: 'שירוקו', price: 33900,
     km: 200000, engine: '1400 טורבו', gear: 'אוטומט', color: 'ייחודי – כתום ושחור', test: 'חודש 4',
     tag: 'סטייג׳ 2',
