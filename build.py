@@ -151,7 +151,7 @@ def page(c):
     <img src="../../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
     <div>
       <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
-      <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a></div>
+      <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1AUKVzKMPA/" target="_blank" rel="noopener">Facebook</a></div>
     </div>
   </div>
 </footer>
@@ -238,7 +238,7 @@ def brand_page(bid, cars):
     <img src="../../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
     <div>
       <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
-      <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a></div>
+      <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1AUKVzKMPA/" target="_blank" rel="noopener">Facebook</a></div>
     </div>
   </div>
 </footer>
@@ -313,7 +313,7 @@ INVENTORY = f'''<!doctype html>
     <img src="../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
     <div>
       <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
-      <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a></div>
+      <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1AUKVzKMPA/" target="_blank" rel="noopener">Facebook</a></div>
     </div>
   </div>
 </footer>

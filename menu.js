@@ -4,8 +4,8 @@
   var ROOT = me ? me.replace(/menu\.js(\?.*)?$/, '') : './';
   var SOCIAL = [
     { name: 'Instagram', url: 'https://www.instagram.com/car_yad2_israel' },
-    { name: 'TikTok', url: 'https://www.tiktok.com/@car_yad2_israel' }
-    // Facebook – יתווסף כשיתקבל הקישור
+    { name: 'TikTok', url: 'https://www.tiktok.com/@car_yad2_israel' },
+    { name: 'Facebook', url: 'https://www.facebook.com/share/1AUKVzKMPA/' }
   ];
   var ICON = {
     brands: '<path d="M12 2l3 6 6 .9-4.5 4.4 1 6.2L12 16.8 6.5 19.5l1-6.2L3 8.9 9 8z"/>',
