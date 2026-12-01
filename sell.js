@@ -1,4 +1,4 @@
-// טופס "קנייה / טרייד-אין": 2 תמונות + פרטים → וואטסאפ
+// טופס "קנייה / טרייד-אין": פרטי רכב ומחיר → צ׳אט הוואטסאפ של קאר יד 2
 (function () {
   var PHONE = '972537720800';
   var modal = document.getElementById('sellModal');
@@ -35,16 +35,6 @@
     r.addEventListener('change', function () { setMode(r.value); });
   });
 
-  // תצוגה מקדימה של התמונות
-  Array.prototype.forEach.call(form.querySelectorAll('.photo-slot'), function (slot) {
-    var input = slot.querySelector('input'), img = slot.querySelector('img'), empty = slot.querySelector('.ph-empty');
-    input.addEventListener('change', function () {
-      var f = input.files && input.files[0];
-      if (!f) { img.hidden = true; empty.hidden = false; return; }
-      img.src = URL.createObjectURL(f); img.hidden = false; empty.hidden = true;
-    });
-  });
-
   var buildText = function (d) {
     var lines = [d.mode === 'trade' ? 'היי, אני מעוניין/ת בטרייד-אין 🚗' : 'היי, אני רוצה למכור את הרכב שלי 🚗', ''];
     var add = function (k, v) { if (v) lines.push(k + ': ' + v); };
@@ -59,19 +49,17 @@
     e.preventDefault();
     var fd = new FormData(form);
     var d = {}; fd.forEach(function (v, k) { if (typeof v === 'string') d[k] = v.trim(); });
-    var files = [form.photo1.files[0], form.photo2.files[0]].filter(Boolean);
     var missing = [];
     if (!d.car) missing.push('יצרן ודגם');
     if (!d.price) missing.push('מחיר מבוקש');
     if (!d.phone) missing.push('טלפון');
-    if (files.length < 2) missing.push('2 תמונות');
     if (missing.length) { err.textContent = 'חסר: ' + missing.join(', '); err.hidden = false; return; }
     err.hidden = true;
     var text = buildText(d);
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: d.mode === 'trade' ? 'פנייה-טרייד-אין' : 'פנייה-מכירת-רכב', title: 'טופס רכב', event: true }); } catch (x) {}
 
     // פותחים ישר את הצ׳אט של קאר יד 2 עם כל הפרטים; את התמונות מצרפים בצ׳אט
-    window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text + '\n\n(מצרף/ת 2 תמונות)'), '_blank', 'noopener');
-    note.textContent = 'נפתח הצ׳אט שלנו עם כל הפרטים – צרפו בו את 2 התמונות (📎) ושלחו.'; note.hidden = false;
+    window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    note.textContent = 'נפתח הצ׳אט שלנו עם כל הפרטים – רק ללחוץ שליחה בוואטסאפ.'; note.hidden = false;
   });
 })();
