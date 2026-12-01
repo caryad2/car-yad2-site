@@ -170,6 +170,17 @@
       $(x.getAttribute('aria-controls')).hidden = !on;
     });
   };
+  // קישורים מהתפריט: #about-us / #about-brands / #about-cars / #about-contact
+  var applyHash = function () {
+    var map = { 'about-us': 'tab-about', 'about-brands': 'tab-brands', 'about-cars': 'tab-cars', 'about-contact': 'tab-contact' };
+    var id = map[location.hash.slice(1)];
+    if (!id || !$(id)) return;
+    selectTab($(id));
+    var sec = $('about'); if (sec) setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+  };
+  window.addEventListener('hashchange', applyHash);
+  setTimeout(applyHash, 0);
+
   ttabs.forEach(function (t, k) {
     t.addEventListener('click', function () { selectTab(t); });
     t.addEventListener('keydown', function (e) {

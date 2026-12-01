@@ -234,3 +234,29 @@ a.card-link .card-foot .btn{min-height:40px;padding:8px 16px;font-size:15px;bord
 
 .hero-photo{padding:0;overflow:hidden;background:#e6e6e3}
 .hero-photo img{width:100%;height:100%;max-height:none;object-fit:cover;display:block}
+
+/* תפריט צד – שלושה קווים */
+.menu-btn{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border-radius:10px;padding:0;flex:none}
+.menu-btn:hover{background:#f3f3f1}
+.menu-btn span{display:block;width:24px;height:2.5px;background:#111;border-radius:2px}
+.topbar-in .brand{margin-inline-end:auto}
+.side-menu{position:fixed;inset:0;z-index:100}
+.side-menu[hidden]{display:none}
+.side-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .25s}
+.side-panel{position:absolute;top:0;bottom:0;right:0;width:min(340px,86vw);background:#fff;display:flex;flex-direction:column;gap:18px;padding:18px 20px 24px;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+.side-menu.open .side-backdrop{opacity:1}
+.side-menu.open .side-panel{transform:translateX(0)}
+.side-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #e2e2de}
+.side-top .brand img{height:44px}
+.side-close{width:44px;height:44px;border-radius:50%;border:1px solid #cfcfca;background:#fff;color:#111;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.side-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.side-links a{display:flex;align-items:center;gap:14px;padding:14px 12px;border-radius:12px;font-size:19px;font-weight:700;color:#111;min-height:52px}
+.side-links a:hover{background:#f3f3f1;color:#111}
+.side-social{border-top:1px solid #e2e2de;padding-top:16px}
+.side-label{display:flex;align-items:center;gap:14px;padding:0 12px 10px;font-size:19px;font-weight:700}
+.side-social-links{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px}
+.side-social-links a{background:#f3f3f1;border:1px solid #e2e2de;padding:10px 16px;border-radius:999px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.side-social-links a:hover{border-color:#111}
+.side-foot{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.side-foot .btn{flex:1 1 100%;min-height:48px;font-size:16px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.side-panel,.side-backdrop{transition:none}}

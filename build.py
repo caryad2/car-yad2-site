@@ -157,6 +157,7 @@ def page(c):
 </footer>
 <script src="../../cars.js"></script>
 <script src="../../car.js"></script>
+<script src="../../menu.js"></script>
 <script data-goatcounter="https://caryad2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
@@ -241,6 +242,7 @@ def brand_page(bid, cars):
     </div>
   </div>
 </footer>
+<script src="../../menu.js"></script>
 <script data-goatcounter="https://caryad2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
@@ -318,6 +320,7 @@ INVENTORY = f'''<!doctype html>
 <script src="../cars.js"></script>
 <script src="../brand-logos.js"></script>
 <script src="../app.js"></script>
+<script src="../menu.js"></script>
 <script data-goatcounter="https://caryad2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
