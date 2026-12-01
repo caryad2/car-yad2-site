@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'mazda6', type: 'car', brand: 'mazda', model: '6 PREMIUM', price: 52900,
+    year: 2016, km: 190000, engine: '2500', test: 'חודש 3',
+    extras: ['רמת גימור PREMIUM', 'מושבי עור', 'מושבים חשמליים', 'שליטה מלאה מההגה', 'שיפטרים להעברת הילוכים', '2 מצבי נהיגה', 'מערכת מולטימדיה', 'ג׳אנטים מגנזיום'],
+    photos: ['mazda6-1.jpg', 'mazda6-2.jpg', 'mazda6-3.jpg', 'mazda6-4.jpg', 'mazda6-5.jpg', 'mazda6-6.jpg', 'mazda6-7.jpg', 'mazda6-8.jpg', 'mazda6-9.jpg', 'mazda6-10.jpg']
+  },
+  {
     id: 'cadillac-ats', type: 'car', brand: 'cadillac', model: 'ATS PREMIUM', price: 38900,
     year: 2013, engine: '2000 טורבו',
     tag: 'סטייג׳ 1',
