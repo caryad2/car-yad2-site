@@ -9,10 +9,17 @@ window.BRANDS = {
   toyota: 'טויוטה', skoda: 'סקודה', honda: 'הונדה', yamaha: 'ימאהה',
   suzuki: 'סוזוקי', mitsubishi: 'מיצובישי', seat: 'סיאט', audi: 'אאודי',
   chevrolet: 'שברולט', ford: 'פורד', renault: 'רנו', citroen: 'סיטרואן',
-  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', cadillac: 'קדילאק', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
+  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', cadillac: 'קדילאק', ktm: 'KTM', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
 };
 
 window.CARS = [
+  {
+    id: 'ktm-smc690', type: 'moto', brand: 'ktm', model: 'SMC 690', price: 32900,
+    year: 2020, km: 35000, engine: '690', test: 'חודש 3',
+    tag: 'רישיון A1',
+    extras: ['מתאים לרישיון A1', '2 מצבי נהיגה', 'TCS', 'ביטול ABS', 'אגזוז ARROW', 'קלאץ׳ ברמבו'],
+    photos: ['ktm-smc690-1.jpg', 'ktm-smc690-2.jpg', 'ktm-smc690-3.jpg', 'ktm-smc690-4.jpg', 'ktm-smc690-5.jpg', 'ktm-smc690-6.jpg', 'ktm-smc690-7.jpg']
+  },
   {
     id: 'suzuki-gsxs750', type: 'moto', brand: 'suzuki', model: 'GSX-S 750', price: 29900,
     year: 2020, km: 50000, engine: '750', test: 'חודש 11',
