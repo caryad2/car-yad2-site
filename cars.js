@@ -9,10 +9,16 @@ window.BRANDS = {
   toyota: 'טויוטה', skoda: 'סקודה', honda: 'הונדה', yamaha: 'ימאהה',
   suzuki: 'סוזוקי', mitsubishi: 'מיצובישי', seat: 'סיאט', audi: 'אאודי',
   chevrolet: 'שברולט', ford: 'פורד', renault: 'רנו', citroen: 'סיטרואן',
-  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', cadillac: 'קדילאק', ktm: 'KTM', fiat: 'פיאט', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
+  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', cadillac: 'קדילאק', ktm: 'KTM', fiat: 'פיאט', dodge: 'דודג׳', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
 };
 
 window.CARS = [
+  {
+    id: 'dodge-caliber', type: 'car', brand: 'dodge', model: 'קליבר SXT', price: 9900,
+    year: 2007, km: 200000, engine: '2000', gear: 'אוטומט', test: 'חודש 5',
+    extras: ['רמת גימור SXT', '156 כ״ס', 'צורה חדשה', 'שליטה מלאה בהגה', 'כיסאות עור', 'ג׳אנטים מגנזיום', 'דגם ארה״ב'],
+    photos: ['dodge-caliber-1.jpg', 'dodge-caliber-2.jpg', 'dodge-caliber-3.jpg', 'dodge-caliber-4.jpg', 'dodge-caliber-5.jpg', 'dodge-caliber-6.jpg', 'dodge-caliber-7.jpg', 'dodge-caliber-8.jpg', 'dodge-caliber-9.jpg']
+  },
   {
     id: 'renault-clio', type: 'car', brand: 'renault', model: 'קליאו EXPRESSION', price: 14900,
     year: 2015, hand: 2, km: 200000, engine: '1200 טורבו', gear: 'אוטומט', test: 'חצי שנה',
