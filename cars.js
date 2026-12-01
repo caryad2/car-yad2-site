@@ -14,6 +14,13 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'mitsubishi-pajero', type: 'car', brand: 'mitsubishi', model: 'פג׳רו DAKAR', price: 49900,
+    year: 2008, hand: 3, km: 400000, engine: '3800 V6 בנזין', drive: '4X4 עם נעילות', test: 'חודש 3',
+    tag: 'נדיר מאוד',
+    extras: ['רמת גימור DAKAR', '250 כ״ס', 'צורה חדשה', 'יד 3 – נדיר מאוד למצוא', 'מערכת מולטימדיה', 'סאנרוף', 'כסאות חשמליים', 'ריפודים מעור'],
+    photos: ['mitsubishi-pajero-1.jpg', 'mitsubishi-pajero-2.jpg', 'mitsubishi-pajero-3.jpg', 'mitsubishi-pajero-4.jpg', 'mitsubishi-pajero-5.jpg', 'mitsubishi-pajero-6.jpg', 'mitsubishi-pajero-7.jpg', 'mitsubishi-pajero-8.jpg', 'mitsubishi-pajero-9.jpg']
+  },
+  {
     id: 'audi-a3', type: 'car', brand: 'audi', model: 'A3', price: 11900,
     year: 2008, km: 191000, engine: '1800 טורבו', gear: 'אוטומט',
     extras: ['מערכת מולטימדיה', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום'],
