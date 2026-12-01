@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'nissan-qashqai', type: 'car', brand: 'nissan', model: 'קשקאי VISIA', price: 23900,
+    year: 2016, km: 165000, engine: '1600 טורבו דיזל', gear: 'אוטומט', test: 'חודש 3',
+    extras: ['רמת גימור VISIA', 'שליטה מלאה מההגה', 'מערכת מולטימדיה', 'ג׳אנטים מגנזיום'],
+    photos: ['nissan-qashqai-1.jpg', 'nissan-qashqai-2.jpg', 'nissan-qashqai-3.jpg', 'nissan-qashqai-4.jpg', 'nissan-qashqai-5.jpg', 'nissan-qashqai-6.jpg', 'nissan-qashqai-7.jpg', 'nissan-qashqai-8.jpg', 'nissan-qashqai-9.jpg', 'nissan-qashqai-10.jpg']
+  },
+  {
     id: 'audi-a6-2012', type: 'car', brand: 'audi', model: 'A6 LUXURY', price: 26900,
     year: 2012, hand: 5, km: 170000, engine: '2800', test: 'חודש 7',
     extras: ['רמת גימור LUXURY', '204 כ״ס', 'מזגן מפוצל', 'ג׳אנטים מגנזיום RS', 'מערכת מולטימדיה', 'מסך עולה יורד', 'כסאות חשמליים', 'מושבים מעור'],
