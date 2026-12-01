@@ -9,10 +9,17 @@ window.BRANDS = {
   toyota: 'טויוטה', skoda: 'סקודה', honda: 'הונדה', yamaha: 'ימאהה',
   suzuki: 'סוזוקי', mitsubishi: 'מיצובישי', seat: 'סיאט', audi: 'אאודי',
   chevrolet: 'שברולט', ford: 'פורד', renault: 'רנו', citroen: 'סיטרואן',
-  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', cadillac: 'קדילאק', ktm: 'KTM', fiat: 'פיאט', dodge: 'דודג׳', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
+  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', cadillac: 'קדילאק', ktm: 'KTM', fiat: 'פיאט', dodge: 'דודג׳', mg: 'MG', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
 };
 
 window.CARS = [
+  {
+    id: 'mg3', type: 'car', brand: 'mg', model: '3 COMFORT', price: 15900,
+    year: 2015, hand: 2, km: 110000, engine: '1500 בנזין', gear: 'ידני', test: 'חודש 6',
+    tag: 'הכי חסכוני',
+    extras: ['רמת גימור COMFORT', 'צורה חדשה', 'שליטה מלאה מההגה', 'מראות חשמליות', 'הכי חסכוני בקטגוריה'],
+    photos: ['mg3-1.jpg', 'mg3-2.jpg', 'mg3-3.jpg', 'mg3-4.jpg', 'mg3-5.jpg', 'mg3-6.jpg', 'mg3-7.jpg', 'mg3-8.jpg', 'mg3-9.jpg', 'mg3-10.jpg', 'mg3-11.jpg']
+  },
   {
     id: 'dodge-caliber', type: 'car', brand: 'dodge', model: 'קליבר SXT', price: 9900,
     year: 2007, km: 200000, engine: '2000', gear: 'אוטומט', test: 'חודש 5',
