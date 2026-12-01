@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'bmw-x1', type: 'car', brand: 'bmw', model: 'X1 BUSINESS', price: 24900,
+    year: 2012, km: 200000, engine: '2000 טורבו', gear: 'אוטומט', test: 'חודש 4',
+    extras: ['רמת גימור BUSINESS', 'מסך מולטימדיה', 'בקרת שיוט', 'סלון מעור', 'ג׳אנטים מגנזיום'],
+    photos: ['bmw-x1-1.jpg', 'bmw-x1-2.jpg', 'bmw-x1-3.jpg', 'bmw-x1-4.jpg', 'bmw-x1-5.jpg', 'bmw-x1-6.jpg', 'bmw-x1-7.jpg', 'bmw-x1-8.jpg', 'bmw-x1-9.jpg', 'bmw-x1-10.jpg']
+  },
+  {
     id: 'seat-leon-fr', type: 'car', brand: 'seat', model: 'לאון FR', price: 34900,
     year: 2014, km: 230000, engine: '1400 טורבו', gear: 'ידני', test: 'חודש 4',
     extras: ['רמת גימור FR', 'דגם קופה 2 דלתות', 'גג פנורמי נפתח', 'ג׳אנטים מגנזיום', 'מושבי עור ואלקנטרה', '4 מצבי נהיגה'],
