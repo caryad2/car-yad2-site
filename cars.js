@@ -14,6 +14,13 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'skoda-octavia', type: 'car', brand: 'skoda', model: 'אוקטביה STYLE', price: 29900,
+    year: 2016, engine: '2000 טורבו דיזל', gear: 'אוטומט', test: 'חודש 10',
+    tag: 'קיט VRS',
+    extras: ['רמת גימור STYLE – דגם מפואר', 'קיט VRS', 'צורה חדשה', '150 כ״ס', 'סלון עור', 'כסאות חשמליים עם זכרונות', 'גג פנורמי נפתח מלא', 'פנסי לד', 'ספוילר', 'ג׳אנטים מגנזיום'],
+    photos: ['skoda-octavia-1.jpg', 'skoda-octavia-2.jpg', 'skoda-octavia-3.jpg', 'skoda-octavia-4.jpg', 'skoda-octavia-5.jpg', 'skoda-octavia-6.jpg', 'skoda-octavia-7.jpg', 'skoda-octavia-8.jpg', 'skoda-octavia-9.jpg']
+  },
+  {
     id: 'fiat-500', type: 'car', brand: 'fiat', model: '500 MY POP', price: 12900,
     year: 2015, km: 143000, engine: '1250', gear: 'אוטומט', test: 'חודש 6',
     extras: ['רמת גימור MY POP', 'מזגן מקפיא', 'ג׳אנטים מגנזיום', 'סלון 2 צבעים'],
