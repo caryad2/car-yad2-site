@@ -14,13 +14,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-root="">
 
 <header class="topbar">
   <div class="wrap topbar-in">
     <a href="#top" class="brand"><img src="images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
     <nav aria-label="ניווט ראשי" class="nav">
-      <a href="#inventory">המלאי שלנו</a>
+      <a href="inventory/">כל הרכבים</a>
       <a href="#payment">תשלום ואחריות</a>
       <a href="#services">שירותים</a>
       <a href="#about">עלינו</a>
@@ -54,18 +54,18 @@
   </section>
 
   <section id="inventory" class="wrap section">
-    <div class="inv-head">
-      <div>
+    <div class="car-head">
+      <div class="car-head-title">
         <h2>המלאי שלנו</h2>
-        <p class="muted">כל מה שעומד עכשיו במגרש. לחצו על תמונה לפרטים מלאים.</p>
+        <a class="all-link" href="inventory/">לכל הרכבים (<span id="allCount">44</span>) ←</a>
       </div>
-      <div class="tabs" role="group" aria-label="סינון לפי סוג" id="tabs"></div>
+      <div class="car-arrows">
+        <button type="button" class="arrow-btn" id="carPrev" aria-label="הקודם"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="arrow-btn" id="carNext" aria-label="הבא"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </div>
     </div>
-    <h3 class="sub">בחרו יצרן</h3>
-    <div class="brands" role="group" aria-label="סינון לפי יצרן" id="brands"></div>
-    <div class="summary"><span id="summary"></span><button type="button" class="btn-small" id="clearBrand" hidden>הצג את כל היצרנים</button></div>
-    <div class="grid" id="grid"></div>
-    <div class="empty" id="empty" hidden>אין כרגע כלי רכב מהסוג הזה במלאי – שלחו הודעה ונעדכן אתכם כשמגיע.</div>
+    <div class="scroller" id="carousel" aria-label="רכבים מהמלאי – גללו הצידה"></div>
+    <p class="see-all"><a class="btn btn-dark" href="inventory/">לכל הרכבים במגרש</a></p>
   </section>
 
   <section id="payment" class="wrap section">
@@ -205,40 +205,6 @@
     </div>
   </div>
 </footer>
-
-<div class="modal" id="modal" hidden>
-  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mName">
-    <div class="gallery">
-      <div class="main-photo">
-        <img id="mPhoto" alt="">
-        <button type="button" class="arrow prev" id="mPrev" aria-label="התמונה הקודמת"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-        <button type="button" class="arrow next" id="mNext" aria-label="התמונה הבאה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="counter" id="mCounter" dir="ltr"></span>
-      </div>
-      <div class="thumbs" id="mThumbs"></div>
-    </div>
-    <div class="details">
-      <div class="d-head">
-        <div>
-          <span class="tag" id="mTag" hidden></span>
-          <h2 id="mName"></h2>
-        </div>
-        <button type="button" class="close" id="mClose" aria-label="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>
-      <strong class="d-price" id="mPrice"></strong>
-      <div class="d-perks"><span>מימון</span><span>הוראת קבע מגיל 18</span><span>צ׳קים</span><span>אשראי בתשלומים</span><span>התחייבות בבדיקה לגיר, מנוע ושלדה</span></div>
-      <div class="rows" id="mRows"></div>
-      <div>
-        <h3 class="sub">אבזור ותוספות</h3>
-        <ul class="extras" id="mExtras"></ul>
-      </div>
-      <div class="row d-actions">
-        <a class="btn btn-dark" id="mWa" target="_blank" rel="noopener">שלחו וואטסאפ על הרכב</a>
-        <a class="btn btn-line" href="tel:+972537720800">התקשרו</a>
-      </div>
-    </div>
-  </div>
-</div>
 
 <script src="cars.js"></script>
 <script src="brand-logos.js"></script>

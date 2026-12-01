@@ -104,7 +104,7 @@ def page(c):
   <div class="wrap topbar-in">
     <a href="../../" class="brand"><img src="../../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
     <nav aria-label="ניווט ראשי" class="nav">
-      <a href="../../#inventory">המלאי שלנו</a>
+      <a href="../../inventory/">כל הרכבים</a>
       <a href="../../#payment">תשלום ואחריות</a>
       <a href="../../#contact">צור קשר</a>
     </nav>
@@ -113,7 +113,7 @@ def page(c):
 </header>
 
 <main class="wrap car-page">
-  <nav class="crumbs" aria-label="פירורי לחם"><a href="../../">ראשי</a> › <a href="../../#inventory">המלאי</a> › <span>{e(n)}</span></nav>
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="../../">ראשי</a> › <a href="../../inventory/">כל הרכבים</a> › <span>{e(n)}</span></nav>
   <div class="car-layout">
     <section class="gallery car-gallery" aria-label="תמונות">
       <div class="main-photo">
@@ -142,7 +142,7 @@ def page(c):
   <section class="section more">
     <h2>רכבים נוספים במגרש</h2>
     <div class="grid" id="more" data-current="{c['id']}">{more_html}</div>
-    <p style="text-align:center;margin-top:28px"><a class="btn btn-dark" href="../../#inventory">לכל המלאי</a></p>
+    <p style="text-align:center;margin-top:28px"><a class="btn btn-dark" href="../../inventory/">לכל הרכבים</a></p>
   </section>
 </main>
 
@@ -215,7 +215,7 @@ def brand_page(bid, cars):
   <div class="wrap topbar-in">
     <a href="../../" class="brand"><img src="../../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
     <nav aria-label="ניווט ראשי" class="nav">
-      <a href="../../#inventory">המלאי שלנו</a>
+      <a href="../../inventory/">כל הרכבים</a>
       <a href="../../#payment">תשלום ואחריות</a>
       <a href="../../#about">עלינו</a>
     </nav>
@@ -229,7 +229,7 @@ def brand_page(bid, cars):
   <section class="section">
     <h2 class="sub">מותגים נוספים במגרש</h2>
     <div class="brand-chips">{chips}</div>
-    <p style="margin-top:28px"><a class="btn btn-dark" href="../../#inventory">לכל המלאי</a></p>
+    <p style="margin-top:28px"><a class="btn btn-dark" href="../../inventory/">לכל הרכבים</a></p>
   </section>
 </main>
 <footer class="footer">
@@ -258,9 +258,78 @@ for bid in sorted({c['brand'] for c in CARS}):
         f.write(brand_page(bid, cars))
     BRAND_IDS.append(bid)
 
+
+# ===== עמוד "כל הרכבים" =====
+INVENTORY = f'''<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כל הרכבים במגרש – {len(CARS)} כלי רכב יד שנייה | קאר יד 2 ראשון לציון</title>
+<meta name="description" content="כל המלאי של קאר יד 2: {len(CARS)} רכבים ואופנועים יד שנייה בשמוטקין 1, ראשון לציון. מימון, הוראת קבע מגיל 18, צ׳קים ואשראי בתשלומים.">
+<link rel="canonical" href="{SITE}/inventory/">
+<meta property="og:title" content="כל הרכבים במגרש – קאר יד 2">
+<meta property="og:image" content="{SITE}/images/cars/{CARS[0]['photos'][0]}">
+<link rel="icon" href="../images/logo-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a href="../" class="brand"><img src="../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
+    <nav aria-label="ניווט ראשי" class="nav">
+      <a href="../">ראשי</a>
+      <a href="../#payment">תשלום ואחריות</a>
+      <a href="../#about">עלינו</a>
+      <a href="../#contact">צור קשר</a>
+    </nav>
+    <a class="btn btn-dark pill" href="https://wa.me/{PHONE}" target="_blank" rel="noopener">דברו איתנו בוואטסאפ</a>
+  </div>
+</header>
+<main>
+  <section class="wrap section" style="padding-top:28px">
+    <nav class="crumbs" aria-label="פירורי לחם"><a href="../">ראשי</a> › <span>כל הרכבים</span></nav>
+    <div class="inv-head">
+      <div>
+        <h1 class="inv-title">כל הרכבים במגרש</h1>
+        <p class="muted">כל מה שעומד עכשיו במגרש. לחצו על רכב לתמונות ולפרטים מלאים.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="סינון לפי סוג" id="tabs"></div>
+    </div>
+    <h2 class="sub">בחרו יצרן</h2>
+    <div class="brands" role="group" aria-label="סינון לפי יצרן" id="brands"></div>
+    <div class="summary"><span id="summary"></span><button type="button" class="btn-small" id="clearBrand" hidden>הצג את כל היצרנים</button></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>אין כרגע כלי רכב מהסוג הזה במלאי – שלחו הודעה ונעדכן אתכם כשמגיע.</div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <img src="../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
+    <div>
+      <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
+      <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../cars.js"></script>
+<script src="../brand-logos.js"></script>
+<script src="../app.js"></script>
+<script data-goatcounter="https://caryad2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
+'''
+os.makedirs(os.path.join(ROOT, 'inventory'), exist_ok=True)
+with open(os.path.join(ROOT, 'inventory', 'index.html'), 'w', encoding='utf-8') as f:
+    f.write(INVENTORY)
+
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     f.write(f'  <url><loc>{SITE}/</loc></url>\n')
+    f.write(f'  <url><loc>{SITE}/inventory/</loc></url>\n')
     for c in CARS:
         f.write(f"  <url><loc>{SITE}/cars/{c['id']}/</loc></url>\n")
     for bid in BRAND_IDS:
