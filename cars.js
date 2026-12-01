@@ -14,6 +14,13 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'opel-corsa', type: 'car', brand: 'opel', model: 'קורסה ENJOY FIX', price: 19900,
+    year: 2016, hand: '2 פרטי', km: 170000, engine: '1.4 טורבו', gear: 'אוטומט', test: 'חודש 6',
+    tag: 'אחרי טיפול גדול',
+    extras: ['רמת גימור ENJOY FIX', 'אחרי טיפול גדול', 'צורה חדשה', 'מערכת שמע', 'שליטה מלאה מההגה', 'מראות חשמליות'],
+    photos: ['opel-corsa-1.jpg', 'opel-corsa-2.jpg', 'opel-corsa-3.jpg', 'opel-corsa-4.jpg', 'opel-corsa-5.jpg', 'opel-corsa-6.jpg', 'opel-corsa-7.jpg', 'opel-corsa-8.jpg', 'opel-corsa-9.jpg', 'opel-corsa-10.jpg', 'opel-corsa-11.jpg']
+  },
+  {
     id: 'mg3', type: 'car', brand: 'mg', model: '3 COMFORT', price: 15900,
     year: 2015, hand: 2, km: 110000, engine: '1500 בנזין', gear: 'ידני', test: 'חודש 6',
     tag: 'הכי חסכוני',
