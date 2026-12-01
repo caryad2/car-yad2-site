@@ -1,6 +1,7 @@
 (function () {
   var WA = 'https://wa.me/972537720800';
   var BRANDS = window.BRANDS || {};
+  var LOGOS = window.BRAND_LOGOS || {};
   var CARS = (window.CARS || []).map(function (c) {
     var name = (BRANDS[c.brand] || c.brand) + ' ' + c.model;
     return Object.assign({}, c, {
@@ -63,7 +64,7 @@
     var tile = function (id, label, mark, count) {
       return el('button', { type: 'button', 'aria-pressed': String(state.brand === id),
         on: { click: function () { state.brand = id; render(); } } }, [
-        el('span', { 'class': 'badge', text: mark }),
+        (id && LOGOS[id]) ? el('span', { 'class': 'badge logo' }, [el('img', { src: 'images/brands/' + LOGOS[id], alt: '' })]) : el('span', { 'class': 'badge', text: mark }),
         el('span', { 'class': 'bname', text: label }),
         el('span', { 'class': 'bcount', text: count + ' ' + unit })
       ]);
@@ -152,6 +153,40 @@
     track('פנייה-טופס', 'שליחת טופס פרטים');
     var txt = 'היי, השארתי פרטים באתר:\nשם: ' + f.name.value + '\nטלפון: ' + f.phone.value + (f.msg.value ? '\nמחפש/ת: ' + f.msg.value : '');
     window.open(WA + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  });
+
+  // מותגים בלשונית "מותגי רכבים" – כל מותג מוביל לעמוד שלו
+  var ab = document.getElementById('aboutBrands');
+  if (ab) {
+    var bc = {};
+    CARS.forEach(function (c) { bc[c.brand] = (bc[c.brand] || 0) + 1; });
+    Object.keys(bc).sort(function (a, b) { return (BRANDS[a] || a).localeCompare(BRANDS[b] || b, 'he'); }).forEach(function (b) {
+      ab.appendChild(el('a', { href: 'brands/' + b + '/' }, [
+        LOGOS[b] ? el('span', { 'class': 'badge logo' }, [el('img', { src: 'images/brands/' + LOGOS[b], alt: '' })])
+                 : el('span', { 'class': 'badge', text: (BRANDS[b] || b).charAt(0) }),
+        el('span', { 'class': 'bname', text: BRANDS[b] || b }),
+        el('span', { 'class': 'bcount', text: bc[b] + (bc[b] === 1 ? ' כלי רכב' : ' כלי רכב') })
+      ]));
+    });
+  }
+
+  // לשוניות
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var selectTab = function (t) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0;
+      if (!d) return;
+      var nt = tabs[(k + d + tabs.length) % tabs.length]; selectTab(nt); nt.focus();
+    });
   });
 
   render();

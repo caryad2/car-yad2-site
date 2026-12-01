@@ -122,12 +122,21 @@
     </div>
   </section>
 
-  <section id="about" class="wrap section about">
-    <div class="about-media"><img src="images/cars/vw-scirocco-1.jpg" alt="רכב במגרש של קאר יד 2"></div>
-    <div>
-      <h2>מי אנחנו</h2>
+  <section id="about" class="wrap section">
+    <div class="tabs-head">
+      <h2>קצת עלינו</h2>
+      <div class="tabbar" role="tablist" aria-label="על קאר יד 2">
+        <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true">מי אנחנו</button>
+        <button type="button" role="tab" id="tab-brands" aria-controls="panel-brands" aria-selected="false" tabindex="-1">מותגי רכבים</button>
+        <button type="button" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1">יצירת קשר</button>
+      </div>
+    </div>
+
+    <div class="tabpanel about" role="tabpanel" id="panel-about" aria-labelledby="tab-about">
+      <div class="about-media"><img src="images/cars/vw-scirocco-1.jpg" alt="רכב במגרש של קאר יד 2"></div>
+      <div>
       <p><strong>קאר יד 2 זה המגרש של איציק גואטה.</strong> מאז 2018 אנחנו בשמוטקין 1 בראשון לציון, עם רכבים ואופנועים יד שנייה, מרכב ראשון במחיר שפוי ועד ג׳יפים, ספורטיביות ודו-גלגלי.</p>
-      <p>הגישה שלנו פשוטה: בלי סיפורים ובלי הפתעות. כל רכב מוצג עם כל הפרטים והמחיר על השולחן, נותנים לכם זמן לבדוק, ואיציק זמין לכם אישית – בטלפון, בוואטסאפ או כשאתם קופצים למגרש.</p>
+      <p>הגישה שלנו פשוטה: בלי סיפורים ובלי הפתעות. כל רכב מוצג עם כל הפרטים והמחיר על השולחן, נותנים לכם זמן לבדוק, וצוות קאר יד 2 זמין לכם אישית – בטלפון, בוואטסאפ או כשאתם קופצים למגרש.</p>
       <ul class="checks about-list">
         <li><span><strong>באים לקנות?</strong> מבחר שמתחלף כל הזמן, ואפשרויות תשלום לכל כיס – מימון, הוראת קבע מגיל 18, צ׳קים ואשראי בתשלומים.</span></li>
         <li><span><strong>באים למכור?</strong> שלחו פרטים ותמונות של הרכב ונחזור אליכם עם הצעה.</span></li>
@@ -136,8 +145,29 @@
       </ul>
       <p>אצלנו כל לקוח מקבל יחס של חבר – כי עסקה טובה זה כשכולם יוצאים מרוצים.</p>
       <p class="muted">רוצים לראות מה חדש במגרש? עקבו אחרינו:
-        <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> ·
-        <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a></p>
+          <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> ·
+          <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="panel-brands" aria-labelledby="tab-brands" hidden>
+      <p class="muted panel-lead">בחרו מותג וראו את כל הרכבים שלו שנמצאים עכשיו במגרש.</p>
+      <div class="brands brand-links" id="aboutBrands"></div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+      <div class="contact-cards">
+        <div class="svc"><h3>כתובת</h3><p><a class="big" href="https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%9E%D7%95%D7%98%D7%A7%D7%99%D7%9F+1+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9C%D7%A6%D7%99%D7%95%D7%9F" target="_blank" rel="noopener">שמוטקין 1, ראשון לציון</a></p>
+          <div class="row"><a class="btn btn-dark" href="https://waze.com/ul?q=%D7%A9%D7%9E%D7%95%D7%98%D7%A7%D7%99%D7%9F%201%20%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F&navigate=yes" target="_blank" rel="noopener">ניווט ב-Waze</a><a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%9E%D7%95%D7%98%D7%A7%D7%99%D7%9F+1+%D7%A8%D7%90%D7%A9%D7%95%D7%9F+%D7%9C%D7%A6%D7%99%D7%95%D7%9F" target="_blank" rel="noopener">Google Maps</a></div></div>
+        <div class="svc"><h3>טלפון ווואטסאפ</h3><p><a class="big" href="tel:+972537720800" dir="ltr">053-772-0800</a></p>
+          <div class="row"><a class="btn btn-dark" href="https://wa.me/972537720800" target="_blank" rel="noopener">שליחת וואטסאפ</a><a class="btn btn-line" href="tel:+972537720800">התקשרו</a></div></div>
+        <div class="svc"><h3>שעות פעילות</h3>
+          <p style="white-space:pre-line;line-height:1.7;font-size:17px">ראשון–חמישי · 08:00–20:00
+שישי · 08:00–14:00
+מוצאי שבת · מצאת השבת עד 00:00</p></div>
+        <div class="svc"><h3>עקבו אחרינו</h3><p>כל הרכבים החדשים עולים קודם לרשתות:</p>
+          <div class="row"><a class="btn btn-line" href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a><a class="btn btn-line" href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a></div></div>
+      </div>
     </div>
   </section>
 
@@ -211,6 +241,7 @@
 </div>
 
 <script src="cars.js"></script>
+<script src="brand-logos.js"></script>
 <script src="app.js"></script>
 <script data-goatcounter="https://caryad2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

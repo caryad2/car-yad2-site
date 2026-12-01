@@ -172,13 +172,101 @@ for c in CARS:
     with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(page(c))
 
+# ===== לוגואים של מותגים: images/brands/<brand>.png / .svg / .jpg / .webp =====
+LOGOS = {}
+bdir = os.path.join(ROOT, 'images', 'brands')
+for fn in sorted(os.listdir(bdir)) if os.path.isdir(bdir) else []:
+    stem, ext = os.path.splitext(fn)
+    if ext.lower() in ('.png', '.svg', '.jpg', '.jpeg', '.webp'):
+        LOGOS[stem] = fn
+with open(os.path.join(ROOT, 'brand-logos.js'), 'w', encoding='utf-8') as f:
+    f.write('// נוצר אוטומטית ע"י build.py\nwindow.BRAND_LOGOS = ' + json.dumps(LOGOS) + ';\n')
+
+
+# ===== עמוד לכל מותג =====
+def brand_page(bid, cars):
+    bn = BRANDS.get(bid, bid)
+    url = f"{SITE}/brands/{bid}/"
+    logo = (f'<span class="badge logo brand-hero-logo"><img src="../../images/brands/{LOGOS[bid]}" alt="{e(bn)}"></span>'
+            if bid in LOGOS else f'<span class="badge brand-hero-logo">{e(bn[0])}</span>')
+    cards = ''.join(card(x, '../../') for x in cars)
+    others = sorted({x['brand'] for x in CARS} - {bid}, key=lambda k: BRANDS.get(k, k))
+    chips = ''.join(f'<a href="../{o}/">{e(BRANDS.get(o, o))}</a>' for o in others)
+    word = 'כלי רכב'
+    return f'''<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(bn)} יד שנייה למכירה – {len(cars)} {word} | קאר יד 2 ראשון לציון</title>
+<meta name="description" content="כל רכבי {e(bn)} יד שנייה שנמצאים עכשיו בקאר יד 2, שמוטקין 1 ראשון לציון. מימון, הוראת קבע מגיל 18, צ׳קים ואשראי בתשלומים.">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{e(bn)} יד שנייה – קאר יד 2">
+<meta property="og:image" content="{SITE}/images/cars/{cars[0]['photos'][0]}">
+<meta property="og:url" content="{url}">
+<link rel="icon" href="../../images/logo-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a href="../../" class="brand"><img src="../../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
+    <nav aria-label="ניווט ראשי" class="nav">
+      <a href="../../#inventory">המלאי שלנו</a>
+      <a href="../../#payment">תשלום ואחריות</a>
+      <a href="../../#about">עלינו</a>
+    </nav>
+    <a class="btn btn-dark pill" href="{e(wa(f'היי, אני מחפש/ת {bn} – מה יש לכם במגרש?'))}" target="_blank" rel="noopener">דברו איתנו בוואטסאפ</a>
+  </div>
+</header>
+<main class="wrap car-page">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="../../">ראשי</a> › <a href="../../#about">מותגי רכבים</a> › <span>{e(bn)}</span></nav>
+  <div class="brand-hero">{logo}<div><h1>{e(bn)} יד שנייה</h1><p class="muted">{len(cars)} {word} של {e(bn)} במגרש עכשיו</p></div></div>
+  <div class="grid">{cards}</div>
+  <section class="section">
+    <h2 class="sub">מותגים נוספים במגרש</h2>
+    <div class="brand-chips">{chips}</div>
+    <p style="margin-top:28px"><a class="btn btn-dark" href="../../#inventory">לכל המלאי</a></p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <img src="../../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
+    <div>
+      <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
+      <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+  </div>
+</footer>
+<script data-goatcounter="https://caryad2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
+'''
+
+
+bout = os.path.join(ROOT, 'brands')
+if os.path.isdir(bout):
+    shutil.rmtree(bout)
+BRAND_IDS = []
+for bid in sorted({c['brand'] for c in CARS}):
+    cars = [c for c in CARS if c['brand'] == bid]
+    os.makedirs(os.path.join(bout, bid))
+    with open(os.path.join(bout, bid, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(brand_page(bid, cars))
+    BRAND_IDS.append(bid)
+
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     f.write(f'  <url><loc>{SITE}/</loc></url>\n')
     for c in CARS:
         f.write(f"  <url><loc>{SITE}/cars/{c['id']}/</loc></url>\n")
+    for bid in BRAND_IDS:
+        f.write(f"  <url><loc>{SITE}/brands/{bid}/</loc></url>\n")
     f.write('</urlset>\n')
 with open(os.path.join(ROOT, 'robots.txt'), 'w') as f:
     f.write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 
-print(f'built {len(CARS)} car pages')
+print(f'built {len(CARS)} car pages, {len(BRAND_IDS)} brand pages, {len(LOGOS)} logos')
