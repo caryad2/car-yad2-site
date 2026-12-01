@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'ford-edge', type: 'car', brand: 'ford', model: 'אדג׳ SEL PLUS', price: 31900,
+    year: 2015, hand: 1, km: 200000, engine: '2000 טורבו', gear: 'אוטומט', test: 'חודש 4',
+    extras: ['רמת גימור SEL PLUS', '240 כ״ס', 'גג פנורמי כפול נפתח', 'מושבי עור', 'כסאות חשמליים', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום'],
+    photos: ['ford-edge-1.jpg', 'ford-edge-2.jpg', 'ford-edge-3.jpg', 'ford-edge-4.jpg', 'ford-edge-5.jpg', 'ford-edge-6.jpg', 'ford-edge-7.jpg', 'ford-edge-8.jpg', 'ford-edge-9.jpg', 'ford-edge-10.jpg']
+  },
+  {
     id: 'hyundai-sonata', type: 'car', brand: 'hyundai', model: 'סונטה LIMITED היברידית', price: 39900,
     year: 2017, hand: 2, km: 80000, engine: '2000 היברידי', test: 'חודש 10',
     tag: 'מנוע חדש',
