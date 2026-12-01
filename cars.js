@@ -9,7 +9,7 @@ window.BRANDS = {
   toyota: 'טויוטה', skoda: 'סקודה', honda: 'הונדה', yamaha: 'ימאהה',
   suzuki: 'סוזוקי', mitsubishi: 'מיצובישי', seat: 'סיאט', audi: 'אאודי',
   chevrolet: 'שברולט', ford: 'פורד', renault: 'רנו', citroen: 'סיטרואן',
-  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', cadillac: 'קדילאק', ktm: 'KTM', fiat: 'פיאט', dodge: 'דודג׳', mg: 'MG', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
+  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', cadillac: 'קדילאק', ktm: 'KTM', fiat: 'פיאט', dodge: 'דודג׳', mg: 'MG', infiniti: 'אינפיניטי', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
 };
 
 window.CARS = [
