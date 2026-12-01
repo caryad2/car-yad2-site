@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""בונה עמוד נפרד לכל רכב מתוך cars.js.
+
+הרצה:  python3 build.py
+יוצר:  cars/<id>/index.html  לכל רכב, ו-sitemap.xml
+יש להריץ אחרי כל שינוי ב-cars.js.
+"""
+import html, json, os, shutil, subprocess, urllib.parse
+
+SITE = 'https://caryad2.github.io/car-yad2-site'   # לעדכן כשיהיה דומיין משלכם
+PHONE = '972537720800'
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+data = json.loads(subprocess.check_output(
+    ['node', '-e', "global.window={};require('./cars.js');"
+     "console.log(JSON.stringify({brands:window.BRANDS,cars:window.CARS}))"],
+    cwd=ROOT))
+BRANDS, CARS = data['brands'], data['cars']
+
+e = lambda s: html.escape(str(s), quote=True)
+fmt = lambda n: f'{int(n):,}'
+
+
+def name(c):
+    return f"{BRANDS.get(c['brand'], c['brand'])} {c['model']}"
+
+
+def wa(text):
+    return f'https://wa.me/{PHONE}?text=' + urllib.parse.quote(text)
+
+
+def rows(c):
+    r = [('שנת ייצור', c.get('year')), ('יד', c.get('hand')),
+         ('קילומטראז׳', fmt(c['km']) + ' ק״מ' if c.get('km') else None),
+         ('מנוע', c.get('engine')), ('תיבת הילוכים', c.get('gear')), ('הנעה', c.get('drive')),
+         ('צבע', c.get('color')), ('טסט עד', c.get('test'))]
+    return [(k, v) for k, v in r if v]
+
+
+def specs(c):
+    s = [c.get('year'), f"יד {c['hand']}" if c.get('hand') else None,
+         f"{round(c['km'] / 1000)} אלף ק״מ" if c.get('km') else None, c.get('engine'), c.get('gear')]
+    return [str(x) for x in s if x]
+
+
+def card(c, prefix):
+    img = f"{prefix}images/cars/{c['photos'][0]}"
+    chips = ''.join(f'<span>{e(s)}</span>' for s in specs(c))
+    tag = f'<span class="chip chip-tag">{e(c["tag"])}</span>' if c.get('tag') else ''
+    return f'''<a class="card card-link" href="{prefix}cars/{c['id']}/">
+  <span class="card-photo"><img src="{img}" alt="{e(name(c))}" loading="lazy">{tag}</span>
+  <span class="card-body"><h3>{e(name(c))}</h3><span class="specs">{chips}</span>
+  <span class="card-foot"><strong class="price">₪{fmt(c['price'])}</strong><span class="btn btn-line">לפרטים</span></span></span>
+</a>'''
+
+
+def page(c):
+    n = name(c)
+    url = f"{SITE}/cars/{c['id']}/"
+    photos = [f"../../images/cars/{p}" for p in c['photos']]
+    desc = ' · '.join(specs(c) + [f"₪{fmt(c['price'])}"])
+    title = f"{n} {c.get('year', '')} – ₪{fmt(c['price'])} | קאר יד 2 ראשון לציון".replace('  ', ' ')
+    thumbs = ''.join(
+        f'<button type="button" data-i="{i}" aria-label="תמונה {i + 1}"{" aria-current=\"true\"" if i == 0 else ""}>'
+        f'<img src="{p}" alt="" loading="lazy"></button>' for i, p in enumerate(photos))
+    rws = ''.join(f'<div><span>{e(k)}</span><strong>{e(v)}</strong></div>' for k, v in rows(c))
+    extras = ''.join(f'<li>{e(x)}</li>' for x in c.get('extras', []))
+    tag = f'<span class="tag">{e(c["tag"])}</span>' if c.get('tag') else ''
+    msg = f'היי, אני מתעניין/ת ב{n} שראיתי באתר\n{url}'
+    same = [x for x in CARS if x['brand'] == c['brand'] and x['id'] != c['id']]
+    others = [x for x in CARS if x['id'] != c['id'] and x not in same]
+    more = (same + others)[:4]
+    more_html = ''.join(card(x, '../../') for x in more)
+    product = {
+        '@context': 'https://schema.org', '@type': 'Car', 'name': n,
+        'brand': BRANDS.get(c['brand'], c['brand']), 'image': [f"{SITE}/images/cars/{p}" for p in c['photos'][:3]],
+        'url': url, 'offers': {'@type': 'Offer', 'price': c['price'], 'priceCurrency': 'ILS',
+                               'availability': 'https://schema.org/InStock'}}
+    if c.get('year'): product['vehicleModelDate'] = str(c['year'])
+    if c.get('km'): product['mileageFromOdometer'] = {'@type': 'QuantitativeValue', 'value': c['km'], 'unitCode': 'KMT'}
+
+    return f'''<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(n)} למכירה בקאר יד 2, שמוטקין 1 ראשון לציון. {e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="product">
+<meta property="og:title" content="{e(n)} – ₪{fmt(c['price'])}">
+<meta property="og:description" content="{e(desc)} · קאר יד 2, ראשון לציון">
+<meta property="og:image" content="{SITE}/images/cars/{c['photos'][0]}">
+<meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../images/logo-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">{json.dumps(product, ensure_ascii=False)}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a href="../../" class="brand"><img src="../../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
+    <nav aria-label="ניווט ראשי" class="nav">
+      <a href="../../#inventory">המלאי שלנו</a>
+      <a href="../../#payment">תשלום ואחריות</a>
+      <a href="../../#contact">צור קשר</a>
+    </nav>
+    <a class="btn btn-dark pill" href="{e(wa(msg))}" target="_blank" rel="noopener" data-car="{e(n)}">דברו איתנו בוואטסאפ</a>
+  </div>
+</header>
+
+<main class="wrap car-page">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="../../">ראשי</a> › <a href="../../#inventory">המלאי</a> › <span>{e(n)}</span></nav>
+  <div class="car-layout">
+    <section class="gallery car-gallery" aria-label="תמונות">
+      <div class="main-photo">
+        <img id="mPhoto" src="{photos[0]}" alt="{e(n)}">
+        <button type="button" class="arrow prev" id="mPrev" aria-label="התמונה הקודמת"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="arrow next" id="mNext" aria-label="התמונה הבאה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <span class="counter" id="mCounter" dir="ltr">1 / {len(photos)}</span>
+      </div>
+      <div class="thumbs" id="mThumbs">{thumbs}</div>
+    </section>
+    <section class="details car-details">
+      <div class="d-head"><div>{tag}<h1>{e(n)}</h1></div></div>
+      <strong class="d-price">₪{fmt(c['price'])}</strong>
+      <div class="d-perks"><span>מימון</span><span>הוראת קבע מגיל 18</span><span>צ׳קים</span><span>אשראי בתשלומים</span><span>התחייבות בבדיקה לגיר, מנוע ושלדה</span></div>
+      <div class="rows">{rws}</div>
+      <div><h2 class="sub">אבזור ותוספות</h2><ul class="extras">{extras}</ul></div>
+      <div class="row d-actions">
+        <a class="btn btn-dark" href="{e(wa(msg))}" target="_blank" rel="noopener" data-car="{e(n)}">שלחו וואטסאפ על הרכב</a>
+        <a class="btn btn-line" href="tel:+{PHONE}">התקשרו</a>
+        <button type="button" class="btn btn-line" id="share" data-url="{url}" data-title="{e(n)} – ₪{fmt(c['price'])}">שיתוף</button>
+      </div>
+      <p class="muted where">שמוטקין 1, ראשון לציון · א׳–ה׳ 08:00–20:00 · ו׳ 08:00–14:00 · מוצ״ש עד 00:00</p>
+    </section>
+  </div>
+
+  <section class="section more">
+    <h2>{'עוד מ' + e(BRANDS.get(c['brand'], '')) + ' ועוד רכבים' if same else 'רכבים נוספים במגרש'}</h2>
+    <div class="grid">{more_html}</div>
+    <p style="text-align:center;margin-top:28px"><a class="btn btn-dark" href="../../#inventory">לכל המלאי</a></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <img src="../../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
+    <div>
+      <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
+      <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../../car.js"></script>
+<script data-goatcounter="https://caryad2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
+'''
+
+
+out = os.path.join(ROOT, 'cars')
+if os.path.isdir(out):
+    shutil.rmtree(out)
+for c in CARS:
+    d = os.path.join(out, c['id'])
+    os.makedirs(d)
+    with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(page(c))
+
+with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    f.write(f'  <url><loc>{SITE}/</loc></url>\n')
+    for c in CARS:
+        f.write(f"  <url><loc>{SITE}/cars/{c['id']}/</loc></url>\n")
+    f.write('</urlset>\n')
+with open(os.path.join(ROOT, 'robots.txt'), 'w') as f:
+    f.write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+
+print(f'built {len(CARS)} car pages')

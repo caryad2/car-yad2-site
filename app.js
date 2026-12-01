@@ -12,7 +12,7 @@
 
   var fmtNum = function (n) { return Number(n).toLocaleString('en-US'); };
   var kmShort = function (km) { return km ? Math.round(km / 1000) + ' אלף ק״מ' : null; };
-  var waFor = function (c) { return WA + '?text=' + encodeURIComponent('היי, אני מתעניין/ת ב' + c.name + ' שראיתי באתר'); };
+  var waFor = function (c) { return WA + '?text=' + encodeURIComponent('היי, אני מתעניין/ת ב' + c.name + ' שראיתי באתר\n' + new URL('cars/' + c.id + '/', location.href).href); };
   var el = function (tag, attrs, kids) {
     var e = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) {
@@ -80,15 +80,14 @@
       var specs = [c.year, c.hand ? 'יד ' + c.hand : null, kmShort(c.km), c.engine, c.gear].filter(Boolean);
       var n = c.photos.length;
       grid.appendChild(el('article', { 'class': 'card' + (c.sold ? ' sold' : '') }, [
-        el('button', { type: 'button', 'class': 'card-photo', 'aria-label': 'לתמונות ופרטים מלאים: ' + c.name,
-          on: { click: function () { openCar(c.id); } } }, [
+        el('a', { 'class': 'card-photo', href: 'cars/' + c.id + '/', 'aria-label': 'לתמונות ופרטים מלאים: ' + c.name }, [
           el('img', { src: c.photos[0], alt: c.name, loading: 'lazy' }),
           c.tag ? el('span', { 'class': 'chip chip-tag', text: c.tag }) : null,
           c.sold ? el('span', { 'class': 'chip chip-sold', text: 'נמכר' }) : null,
           el('span', { 'class': 'chip chip-more', text: (n > 1 ? n + ' תמונות' : 'תמונה 1') + ' · לפרטים מלאים' })
         ]),
         el('div', { 'class': 'card-body' }, [
-          el('h3', { text: c.name }),
+          el('h3', {}, [el('a', { href: 'cars/' + c.id + '/', text: c.name })]),
           el('div', { 'class': 'specs' }, specs.map(function (s) { return el('span', { text: String(s) }); })),
           el('p', { 'class': 'features', text: (c.extras || []).join(' · ') }),
           el('div', { 'class': 'card-foot' }, [
