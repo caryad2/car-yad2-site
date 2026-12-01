@@ -67,9 +67,8 @@ def page(c):
     extras = ''.join(f'<li>{e(x)}</li>' for x in c.get('extras', []))
     tag = f'<span class="tag">{e(c["tag"])}</span>' if c.get('tag') else ''
     msg = f'היי, אני מתעניין/ת ב{n} שראיתי באתר\n{url}'
-    same = [x for x in CARS if x['brand'] == c['brand'] and x['id'] != c['id']]
-    others = [x for x in CARS if x['id'] != c['id'] and x not in same]
-    more = (same + others)[:4]
+    # הרכבים האחרונים שהועלו (CARS מסודר מהחדש לישן)
+    more = [x for x in CARS if x['id'] != c['id']][:8]
     more_html = ''.join(card(x, '../../') for x in more)
     product = {
         '@context': 'https://schema.org', '@type': 'Car', 'name': n,
@@ -141,7 +140,7 @@ def page(c):
   </div>
 
   <section class="section more">
-    <h2>{'עוד מ' + e(BRANDS.get(c['brand'], '')) + ' ועוד רכבים' if same else 'רכבים נוספים במגרש'}</h2>
+    <h2>נכנסו לאחרונה למגרש</h2>
     <div class="grid">{more_html}</div>
     <p style="text-align:center;margin-top:28px"><a class="btn btn-dark" href="../../#inventory">לכל המלאי</a></p>
   </section>

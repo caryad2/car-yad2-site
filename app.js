@@ -8,6 +8,10 @@
       photos: (c.photos || []).map(function (p) { return 'images/cars/' + p; })
     });
   });
+  // סדר אקראי בכל כניסה לאתר
+  for (var r = CARS.length - 1; r > 0; r--) {
+    var j = Math.floor(Math.random() * (r + 1)); var t = CARS[r]; CARS[r] = CARS[j]; CARS[j] = t;
+  }
   var state = { type: 'all', brand: null, open: null, photo: 0 };
 
   var fmtNum = function (n) { return Number(n).toLocaleString('en-US'); };
