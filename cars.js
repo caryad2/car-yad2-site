@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'audi-a3', type: 'car', brand: 'audi', model: 'A3', price: 11900,
+    year: 2008, km: 191000, engine: '1800 טורבו', gear: 'אוטומט',
+    extras: ['מערכת מולטימדיה', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום'],
+    photos: ['audi-a3-1.jpg', 'audi-a3-2.jpg', 'audi-a3-3.jpg', 'audi-a3-4.jpg', 'audi-a3-5.jpg', 'audi-a3-6.jpg', 'audi-a3-7.jpg', 'audi-a3-8.jpg', 'audi-a3-9.jpg', 'audi-a3-10.jpg']
+  },
+  {
     id: 'nissan-qashqai', type: 'car', brand: 'nissan', model: 'קשקאי VISIA', price: 23900,
     year: 2016, km: 165000, engine: '1600 טורבו דיזל', gear: 'אוטומט', test: 'חודש 3',
     extras: ['רמת גימור VISIA', 'שליטה מלאה מההגה', 'מערכת מולטימדיה', 'ג׳אנטים מגנזיום'],
