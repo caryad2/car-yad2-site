@@ -14,6 +14,13 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'suzuki-gsxs750', type: 'moto', brand: 'suzuki', model: 'GSX-S 750', price: 29900,
+    year: 2020, km: 50000, engine: '750', test: 'חודש 11',
+    tag: 'אגזוז ARROW',
+    extras: ['4 מצבי TCS', 'אגזוז פול סיסטם ARROW', 'סליידרים לשלדה', 'משכך היגוי', 'מצלמות קדימה ואחורה שפועלות בזמן רכיבה'],
+    photos: ['suzuki-gsxs750-1.jpg', 'suzuki-gsxs750-2.jpg', 'suzuki-gsxs750-3.jpg', 'suzuki-gsxs750-4.jpg', 'suzuki-gsxs750-5.jpg', 'suzuki-gsxs750-6.jpg', 'suzuki-gsxs750-7.jpg']
+  },
+  {
     id: 'mercedes-c200', type: 'car', brand: 'mercedes', model: 'C200 TAXIPREMIUM', price: 66900,
     year: 2018, engine: '2200 טורבו דיזל', test: 'חודש 3',
     extras: ['רמת גימור TAXIPREMIUM', 'צורה חדשה', 'ריפודי עור אדומים', 'מושבים חשמליים', 'תאורת אווירה', 'חזית AMG', 'ג׳אנטים מגנזיום', '8 מצבי נהיגה'],
