@@ -70,15 +70,8 @@
     var text = buildText(d);
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: d.mode === 'trade' ? 'פנייה-טרייד-אין' : 'פנייה-מכירת-רכב', title: 'טופס רכב', event: true }); } catch (x) {}
 
-    // בטלפון: שיתוף התמונות + הטקסט ישירות לוואטסאפ
-    if (navigator.canShare && navigator.canShare({ files: files })) {
-      navigator.share({ files: files, text: text + '\n\nלשליחה לקאר יד 2: 053-772-0800' }).then(function () {
-        note.textContent = 'נשלח! אם לא בחרתם את הצ׳אט של קאר יד 2 (053-772-0800), שלחו לנו שוב.'; note.hidden = false;
-      }).catch(function () {});
-      return;
-    }
-    // במחשב / דפדפן שלא תומך בשיתוף תמונות: פותחים צ׳אט עם הפרטים, ואת התמונות מצרפים בצ׳אט
+    // פותחים ישר את הצ׳אט של קאר יד 2 עם כל הפרטים; את התמונות מצרפים בצ׳אט
     window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text + '\n\n(מצרף/ת 2 תמונות)'), '_blank', 'noopener');
-    note.textContent = 'נפתח צ׳אט עם הפרטים – צרפו בו את 2 התמונות ושלחו.'; note.hidden = false;
+    note.textContent = 'נפתח הצ׳אט שלנו עם כל הפרטים – צרפו בו את 2 התמונות (📎) ושלחו.'; note.hidden = false;
   });
 })();
