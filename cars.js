@@ -9,10 +9,16 @@ window.BRANDS = {
   toyota: 'טויוטה', skoda: 'סקודה', honda: 'הונדה', yamaha: 'ימאהה',
   suzuki: 'סוזוקי', mitsubishi: 'מיצובישי', seat: 'סיאט', audi: 'אאודי',
   chevrolet: 'שברולט', ford: 'פורד', renault: 'רנו', citroen: 'סיטרואן',
-  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', cadillac: 'קדילאק', ktm: 'KTM', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
+  opel: 'אופל', alfa: 'אלפא רומיאו', dacia: 'דאציה', cadillac: 'קדילאק', ktm: 'KTM', fiat: 'פיאט', subaru: 'סובארו', lexus: 'לקסוס', volvo: 'וולוו', tesla: 'טסלה'
 };
 
 window.CARS = [
+  {
+    id: 'fiat-500', type: 'car', brand: 'fiat', model: '500 MY POP', price: 12900,
+    year: 2015, km: 143000, engine: '1250', gear: 'אוטומט', test: 'חודש 6',
+    extras: ['רמת גימור MY POP', 'מזגן מקפיא', 'ג׳אנטים מגנזיום', 'סלון 2 צבעים'],
+    photos: ['fiat-500-1.jpg', 'fiat-500-2.jpg', 'fiat-500-3.jpg', 'fiat-500-4.jpg', 'fiat-500-5.jpg', 'fiat-500-6.jpg', 'fiat-500-7.jpg', 'fiat-500-8.jpg', 'fiat-500-9.jpg']
+  },
   {
     id: 'nissan-juke', type: 'car', brand: 'nissan', model: 'ג׳וק TEKNA', price: 27900,
     year: 2015, hand: 1, engine: '1600', test: 'חודש 4',
