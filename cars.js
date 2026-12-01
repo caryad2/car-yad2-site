@@ -14,6 +14,13 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'vw-scirocco-orange', type: 'car', brand: 'vw', model: 'שירוקו', price: 33900,
+    km: 200000, engine: '1400 טורבו', gear: 'אוטומט', color: 'ייחודי – כתום ושחור', test: 'חודש 4',
+    tag: 'סטייג׳ 2',
+    extras: ['160 כ״ס', 'סטייג׳ 2', 'מערכת אגזוזים', 'צבע ייחודי', '3 מצבי נהיגה', 'ג׳אנטים VRS'],
+    photos: ['vw-scirocco-orange-1.jpg', 'vw-scirocco-orange-2.jpg', 'vw-scirocco-orange-3.jpg', 'vw-scirocco-orange-4.jpg', 'vw-scirocco-orange-5.jpg', 'vw-scirocco-orange-6.jpg', 'vw-scirocco-orange-7.jpg', 'vw-scirocco-orange-8.jpg', 'vw-scirocco-orange-9.jpg']
+  },
+  {
     id: 'mitsubishi-pajero', type: 'car', brand: 'mitsubishi', model: 'פג׳רו DAKAR', price: 49900,
     year: 2008, hand: 3, km: 400000, engine: '3800 V6 בנזין', drive: '4X4 עם נעילות', test: 'חודש 3',
     tag: 'נדיר מאוד',
