@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'kia-sportage-2021', type: 'car', brand: 'kia', model: 'ספורטאז׳ URBAN', price: 79900,
+    year: 2021, hand: 1, km: 150000, engine: '1600 טורבו דיזל', gear: 'אוטומט', test: 'חודש 4',
+    extras: ['רמת גימור URBAN', 'מערכת מולטימדיה', 'שליטה מלאה מההגה', 'בקרת סטייה מנתיבים', '3 מצבי נהיגה'],
+    photos: ['kia-sportage-2021-1.jpg', 'kia-sportage-2021-2.jpg', 'kia-sportage-2021-3.jpg', 'kia-sportage-2021-4.jpg', 'kia-sportage-2021-5.jpg', 'kia-sportage-2021-6.jpg', 'kia-sportage-2021-7.jpg', 'kia-sportage-2021-8.jpg', 'kia-sportage-2021-9.jpg', 'kia-sportage-2021-10.jpg']
+  },
+  {
     id: 'infiniti-q50', type: 'car', brand: 'infiniti', model: 'Q50 PREMIUM', price: 34900,
     year: 2014, km: 200000, engine: '2000 טורבו', drive: 'הנעה אחורית', test: 'חודש 3',
     extras: ['רמת גימור PREMIUM', '211 כ״ס', 'גג נפתח', 'מושבי עור חשמליים', 'מערכת מולטימדיה', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום'],
