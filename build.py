@@ -67,8 +67,8 @@ def page(c):
     extras = ''.join(f'<li>{e(x)}</li>' for x in c.get('extras', []))
     tag = f'<span class="tag">{e(c["tag"])}</span>' if c.get('tag') else ''
     msg = f'היי, אני מתעניין/ת ב{n} שראיתי באתר\n{url}'
-    # הרכבים האחרונים שהועלו (CARS מסודר מהחדש לישן)
-    more = [x for x in CARS if x['id'] != c['id']][:8]
+    # רכבים נוספים
+    more = [x for x in CARS if x['id'] != c['id']][:4]   # גיבוי; car.js מחליף ב-4 אקראיים
     more_html = ''.join(card(x, '../../') for x in more)
     product = {
         '@context': 'https://schema.org', '@type': 'Car', 'name': n,
@@ -140,8 +140,8 @@ def page(c):
   </div>
 
   <section class="section more">
-    <h2>נכנסו לאחרונה למגרש</h2>
-    <div class="grid">{more_html}</div>
+    <h2>רכבים נוספים במגרש</h2>
+    <div class="grid" id="more" data-current="{c['id']}">{more_html}</div>
     <p style="text-align:center;margin-top:28px"><a class="btn btn-dark" href="../../#inventory">לכל המלאי</a></p>
   </section>
 </main>
@@ -155,6 +155,7 @@ def page(c):
     </div>
   </div>
 </footer>
+<script src="../../cars.js"></script>
 <script src="../../car.js"></script>
 <script data-goatcounter="https://caryad2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

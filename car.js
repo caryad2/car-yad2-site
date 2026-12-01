@@ -53,4 +53,24 @@
     else window.prompt('העתיקו את הקישור:', url);
     track('שיתוף-רכב/' + title, 'שיתוף');
   });
+
+  // 4 רכבים אקראיים בתחתית, משתנים בכל כניסה
+  var more = document.getElementById('more');
+  if (more && window.CARS && window.CARS.length) {
+    var cur = more.getAttribute('data-current');
+    var pool = window.CARS.filter(function (c) { return c.id !== cur; });
+    for (var r = pool.length - 1; r > 0; r--) { var k = Math.floor(Math.random() * (r + 1)); var t = pool[r]; pool[r] = pool[k]; pool[k] = t; }
+    var esc = function (s) { return String(s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); };
+    var B = window.BRANDS || {};
+    more.innerHTML = pool.slice(0, 4).map(function (c) {
+      var name = (B[c.brand] || c.brand) + ' ' + c.model;
+      var specs = [c.year, c.hand ? 'יד ' + c.hand : null, c.km ? Math.round(c.km / 1000) + ' אלף ק״מ' : null, c.engine, c.gear].filter(Boolean);
+      return '<a class="card card-link" href="../../cars/' + esc(c.id) + '/">' +
+        '<span class="card-photo"><img src="../../images/cars/' + esc(c.photos[0]) + '" alt="' + esc(name) + '" loading="lazy">' +
+        (c.tag ? '<span class="chip chip-tag">' + esc(c.tag) + '</span>' : '') + '</span>' +
+        '<span class="card-body"><h3>' + esc(name) + '</h3><span class="specs">' +
+        specs.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</span>' +
+        '<span class="card-foot"><strong class="price">₪' + Number(c.price).toLocaleString('en-US') + '</strong><span class="btn btn-line">לפרטים</span></span></span></a>';
+    }).join('');
+  }
 })();
