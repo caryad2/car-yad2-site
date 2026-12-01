@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'nissan-juke', type: 'car', brand: 'nissan', model: 'ג׳וק TEKNA', price: 27900,
+    year: 2015, hand: 1, engine: '1600', test: 'חודש 4',
+    extras: ['רמת גימור TEKNA – דגם מפואר', 'מצלמות 360', 'חיישנים 360', 'ג׳אנטים מגנזיום', 'גג נפתח', 'סלון מעור'],
+    photos: ['nissan-juke-1.jpg', 'nissan-juke-2.jpg', 'nissan-juke-3.jpg', 'nissan-juke-4.jpg', 'nissan-juke-5.jpg', 'nissan-juke-6.jpg', 'nissan-juke-7.jpg', 'nissan-juke-8.jpg', 'nissan-juke-9.jpg', 'nissan-juke-10.jpg']
+  },
+  {
     id: 'audi-q3', type: 'car', brand: 'audi', model: 'Q3 PREMIUM', price: 29900,
     year: 2013, km: 230000, engine: '2000 טורבו (CCZ)', gear: 'אוטומט', drive: '4X4 קוואטרו', test: 'חודש 6',
     tag: 'קוואטרו',
