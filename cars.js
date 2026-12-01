@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'renault-clio', type: 'car', brand: 'renault', model: 'קליאו EXPRESSION', price: 14900,
+    year: 2015, hand: 2, km: 200000, engine: '1200 טורבו', gear: 'אוטומט', test: 'חצי שנה',
+    extras: ['רמת גימור EXPRESSION', '120 כ״ס', 'הנעה בכפתור', 'שליטה מההגה'],
+    photos: ['renault-clio-1.jpg', 'renault-clio-2.jpg', 'renault-clio-3.jpg', 'renault-clio-4.jpg', 'renault-clio-5.jpg', 'renault-clio-6.jpg', 'renault-clio-7.jpg', 'renault-clio-8.jpg', 'renault-clio-9.jpg']
+  },
+  {
     id: 'skoda-octavia', type: 'car', brand: 'skoda', model: 'אוקטביה STYLE', price: 29900,
     year: 2016, engine: '2000 טורבו דיזל', gear: 'אוטומט', test: 'חודש 10',
     tag: 'קיט VRS',
