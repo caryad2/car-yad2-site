@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'audi-a6-2012', type: 'car', brand: 'audi', model: 'A6 LUXURY', price: 26900,
+    year: 2012, hand: 5, km: 170000, engine: '2800', test: 'חודש 7',
+    extras: ['רמת גימור LUXURY', '204 כ״ס', 'מזגן מפוצל', 'ג׳אנטים מגנזיום RS', 'מערכת מולטימדיה', 'מסך עולה יורד', 'כסאות חשמליים', 'מושבים מעור'],
+    photos: ['audi-a6-2012-1.jpg', 'audi-a6-2012-2.jpg', 'audi-a6-2012-3.jpg', 'audi-a6-2012-4.jpg', 'audi-a6-2012-5.jpg', 'audi-a6-2012-6.jpg', 'audi-a6-2012-7.jpg', 'audi-a6-2012-8.jpg', 'audi-a6-2012-9.jpg', 'audi-a6-2012-10.jpg']
+  },
+  {
     id: 'bmw-x1', type: 'car', brand: 'bmw', model: 'X1 BUSINESS', price: 24900,
     year: 2012, km: 200000, engine: '2000 טורבו', gear: 'אוטומט', test: 'חודש 4',
     extras: ['רמת גימור BUSINESS', 'מסך מולטימדיה', 'בקרת שיוט', 'סלון מעור', 'ג׳אנטים מגנזיום'],
