@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'mercedes-c200', type: 'car', brand: 'mercedes', model: 'C200 TAXIPREMIUM', price: 66900,
+    year: 2018, engine: '2200 טורבו דיזל', test: 'חודש 3',
+    extras: ['רמת גימור TAXIPREMIUM', 'צורה חדשה', 'ריפודי עור אדומים', 'מושבים חשמליים', 'תאורת אווירה', 'חזית AMG', 'ג׳אנטים מגנזיום', '8 מצבי נהיגה'],
+    photos: ['mercedes-c200-1.jpg', 'mercedes-c200-2.jpg', 'mercedes-c200-3.jpg', 'mercedes-c200-4.jpg', 'mercedes-c200-5.jpg', 'mercedes-c200-6.jpg', 'mercedes-c200-7.jpg', 'mercedes-c200-8.jpg', 'mercedes-c200-9.jpg', 'mercedes-c200-10.jpg']
+  },
+  {
     id: 'mazda6', type: 'car', brand: 'mazda', model: '6 PREMIUM', price: 52900,
     year: 2016, km: 190000, engine: '2500', test: 'חודש 3',
     extras: ['רמת גימור PREMIUM', 'מושבי עור', 'מושבים חשמליים', 'שליטה מלאה מההגה', 'שיפטרים להעברת הילוכים', '2 מצבי נהיגה', 'מערכת מולטימדיה', 'ג׳אנטים מגנזיום'],
