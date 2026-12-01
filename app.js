@@ -147,6 +147,22 @@
     });
   }
 
+  // ===== לשונית "כל הרכבים שלנו" =====
+  var allCars = $('allCars');
+  if (allCars) {
+    $('carsCount').textContent = CARS.length;
+    CARS.forEach(function (c) {
+      allCars.appendChild(el('a', { 'class': 'mini', href: carUrl(c) }, [
+        el('span', { 'class': 'mini-photo' }, [el('img', { src: c.photos[0], alt: c.name, loading: 'lazy' })]),
+        el('span', { 'class': 'mini-body' }, [
+          el('strong', { 'class': 'mini-name', text: c.name }),
+          el('span', { 'class': 'mini-meta', text: [c.year, kmShort(c.km)].filter(Boolean).join(' · ') }),
+          el('span', { 'class': 'mini-price', text: '₪' + fmtNum(c.price) })
+        ])
+      ]));
+    });
+  }
+
   // ===== לשוניות =====
   var ttabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   var selectTab = function (t) {

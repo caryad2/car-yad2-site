@@ -128,6 +128,7 @@
       <div class="tabbar" role="tablist" aria-label="על קאר יד 2">
         <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true">מי אנחנו</button>
         <button type="button" role="tab" id="tab-brands" aria-controls="panel-brands" aria-selected="false" tabindex="-1">מותגי רכבים</button>
+        <button type="button" role="tab" id="tab-cars" aria-controls="panel-cars" aria-selected="false" tabindex="-1">כל הרכבים שלנו</button>
         <button type="button" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1">יצירת קשר</button>
       </div>
     </div>
@@ -153,6 +154,12 @@
     <div class="tabpanel" role="tabpanel" id="panel-brands" aria-labelledby="tab-brands" hidden>
       <p class="muted panel-lead">בחרו מותג וראו את כל הרכבים שלו שנמצאים עכשיו במגרש.</p>
       <div class="brands brand-links" id="aboutBrands"></div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="panel-cars" aria-labelledby="tab-cars" hidden>
+      <div class="panel-top"><p class="muted panel-lead">כל <span id="carsCount"></span> כלי הרכב שנמצאים עכשיו במגרש. לחצו על רכב לתמונות ולפרטים מלאים.</p>
+        <a class="all-link" href="inventory/">לחיפוש וסינון לפי יצרן ←</a></div>
+      <div class="mini-grid" id="allCars"></div>
     </div>
 
     <div class="tabpanel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
