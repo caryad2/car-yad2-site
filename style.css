@@ -345,3 +345,7 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
 html.a11y-contrast .btn-line,html.a11y-contrast .btn-small,html.a11y-contrast .arrow-btn{background:#000!important;color:#ffeb3b!important;border-color:#ffeb3b!important}
 html.a11y-contrast .brand img{filter:invert(1)}
 html.a11y-contrast .a11y-list button[aria-pressed="true"]{background:#111!important;color:#fff!important}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.toc a{background:#f3f3f1;border:1px solid #e2e2de;padding:8px 14px;border-radius:999px;font-size:15px;text-decoration:none!important;min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover{border-color:#111}
+.statement h2{scroll-margin-top:90px}
