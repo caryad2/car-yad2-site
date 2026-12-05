@@ -122,7 +122,7 @@ def page(c):
         <button type="button" class="arrow next" id="mNext" aria-label="התמונה הבאה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <span class="counter" id="mCounter" dir="ltr">1 / {len(photos)}</span>
       </div>
-      <div class="thumbs" id="mThumbs">{thumbs}</div>
+      <div class="thumbs" id="mThumbs" role="group" aria-label="תמונות ממוזערות">{thumbs}</div>
     </section>
     <section class="details car-details">
       <div class="d-head"><div>{tag}<h1>{e(n)}</h1></div></div>
@@ -226,6 +226,7 @@ def brand_page(bid, cars):
 <main class="wrap car-page">
   <nav class="crumbs" aria-label="פירורי לחם"><a href="../../">ראשי</a> › <a href="../../#about">מותגי רכבים</a> › <span>{e(bn)}</span></nav>
   <div class="brand-hero">{logo}<div><h1>{e(bn)} יד שנייה</h1><p class="muted">כל רכבי {e(bn)} שנמצאים עכשיו במגרש</p></div></div>
+  <h2 class="sr-only">רכבי {e(bn)} במגרש</h2>
   <div class="grid">{cards}</div>
   <section class="section">
     <h2 class="sub">מותגים נוספים במגרש</h2>
@@ -303,7 +304,7 @@ INVENTORY = f'''<!doctype html>
     </div>
     <h2 class="sub">בחרו יצרן – לחיצה תפתח את כל הרכבים שלו</h2>
     <div class="brands" role="group" aria-label="סינון לפי יצרן" id="brands"></div>
-    <div class="summary"><span id="summary"></span><button type="button" class="btn-small" id="clearBrand" hidden>הצג את כל היצרנים</button></div>
+    <div class="summary"><span id="summary" aria-live="polite"></span><button type="button" class="btn-small" id="clearBrand" hidden>הצג את כל היצרנים</button></div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" hidden>אין כרגע כלי רכב מהסוג הזה במלאי – שלחו הודעה ונעדכן אתכם כשמגיע.</div>
   </section>
@@ -329,10 +330,98 @@ os.makedirs(os.path.join(ROOT, 'inventory'), exist_ok=True)
 with open(os.path.join(ROOT, 'inventory', 'index.html'), 'w', encoding='utf-8') as f:
     f.write(INVENTORY)
 
+
+# ===== הצהרת נגישות =====
+import datetime
+TODAY = datetime.date.today().strftime('%d/%m/%Y')
+ACCESS = f'''<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הצהרת נגישות | קאר יד 2 ראשון לציון</title>
+<meta name="description" content="הצהרת הנגישות של אתר קאר יד 2 – התאמות הנגישות שבוצעו באתר ופרטי יצירת קשר בנושא נגישות.">
+<link rel="canonical" href="{SITE}/accessibility/">
+<link rel="icon" href="../images/logo-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a href="../" class="brand"><img src="../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
+    <nav aria-label="ניווט ראשי" class="nav">
+      <a href="../">ראשי</a>
+      <a href="../inventory/">כל הרכבים</a>
+      <a href="../#contact">צור קשר</a>
+    </nav>
+    <a class="btn btn-dark pill" href="https://wa.me/{PHONE}" target="_blank" rel="noopener">דברו איתנו בוואטסאפ</a>
+  </div>
+</header>
+<main class="wrap section statement">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="../">ראשי</a> › <span>הצהרת נגישות</span></nav>
+  <h1>הצהרת נגישות</h1>
+  <p>קאר יד 2 רואה חשיבות רבה במתן שירות שוויוני לכל לקוחותיה, ופועלת כדי שהאתר יהיה נוח ונגיש גם לאנשים עם מוגבלות.</p>
+
+  <h2>רמת הנגישות באתר</h2>
+  <p>באתר בוצעו התאמות נגישות בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג–2013, ולתקן הישראלי ת"י 5568 – קווים מנחים לנגישות תכנים באינטרנט, ברמה AA, המבוסס על הנחיות WCAG 2.0 של ארגון W3C.</p>
+
+  <h2>התאמות הנגישות שבוצעו</h2>
+  <ul class="extras">
+    <li>האתר בנוי בעברית ובכיוון ימין-לשמאל, עם מבנה כותרות ברור וסימון אזורים (כותרת, תפריט, תוכן, תחתית).</li>
+    <li>ניתן לנווט בכל האתר באמצעות המקלדת בלבד, עם סימון ברור של הרכיב שבפוקוס.</li>
+    <li>קישור "דלג לתוכן הראשי" בתחילת כל עמוד.</li>
+    <li>לתמונות הרכבים ולתמונות האתר יש טקסט חלופי.</li>
+    <li>לכפתורים ולשדות הטפסים יש תוויות ברורות, והודעות שגיאה מוקראות לקוראי מסך.</li>
+    <li>חלונות קופצים ותפריטים נסגרים במקש Esc, והפוקוס נשאר בתוכם כל עוד הם פתוחים.</li>
+    <li>ניגודיות צבעים בין טקסט לרקע בהתאם לדרישות רמה AA.</li>
+    <li>האתר מותאם לתצוגה בטלפון, בטאבלט ובמחשב, ותומך בהגדלת תצוגה בדפדפן.</li>
+    <li>האתר מכבד את הגדרת המערכת להפחתת תנועה.</li>
+  </ul>
+
+  <h2>תפריט הנגישות</h2>
+  <p>בכל עמוד יש כפתור נגישות (בפינה השמאלית התחתונה) שמאפשר: הגדלה והקטנה של התצוגה, הגדלת טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא, עצירת אנימציות וסמן עכבר גדול. ההגדרות נשמרות לביקור הבא.</p>
+
+  <h2>דפדפנים וטכנולוגיות מסייעות</h2>
+  <p>האתר נבדק בדפדפנים Chrome, Safari, Edge ו-Firefox בגרסאותיהם העדכניות, בטלפון ובמחשב.</p>
+
+  <h2>חלקים שאינם בשליטתנו</h2>
+  <p>חלק מהשירותים באתר פועלים דרך גורמים חיצוניים – וואטסאפ, Waze, Google Maps, TikTok, Instagram ו-Facebook. הנגישות של שירותים אלה באחריות החברות המפעילות אותם. תמונות הרכבים מצולמות במגרש, ותיאור מפורט של כל רכב מופיע בטקסט בעמוד הרכב.</p>
+
+  <h2>נתקלתם בבעיה? דברו איתנו</h2>
+  <p>אם נתקלתם ברכיב שאינו נגיש, או שאתם זקוקים לעזרה בקבלת מידע על רכב – נשמח לעזור ולתקן.</p>
+  <ul class="extras">
+    <li>רכז נגישות: צוות קאר יד 2</li>
+    <li>טלפון ווואטסאפ: <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></li>
+    <li>כתובת: שמוטקין 1, ראשון לציון</li>
+  </ul>
+  <p>כדי שנוכל לטפל בפנייה, נשמח אם תציינו את העמוד שבו נתקלתם בבעיה ותיאור קצר שלה.</p>
+
+  <p class="muted">הצהרה זו עודכנה בתאריך {TODAY}.</p>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <img src="../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
+    <div>
+      <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../menu.js"></script>
+</body>
+</html>
+'''
+os.makedirs(os.path.join(ROOT, 'accessibility'), exist_ok=True)
+with open(os.path.join(ROOT, 'accessibility', 'index.html'), 'w', encoding='utf-8') as f:
+    f.write(ACCESS)
+
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     f.write(f'  <url><loc>{SITE}/</loc></url>\n')
     f.write(f'  <url><loc>{SITE}/inventory/</loc></url>\n')
+    f.write(f'  <url><loc>{SITE}/accessibility/</loc></url>\n')
     for c in CARS:
         f.write(f"  <url><loc>{SITE}/cars/{c['id']}/</loc></url>\n")
     for bid in BRAND_IDS:

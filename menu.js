@@ -22,6 +22,9 @@
     ['about', 'מי אנחנו', ROOT + '#about-us']
   ];
 
+  // טעינת רכיב הנגישות
+  var a11y = document.createElement('script'); a11y.src = ROOT + 'a11y.js'; document.body.appendChild(a11y);
+
   var bar = document.querySelector('.topbar-in');
   if (!bar) return;
 
