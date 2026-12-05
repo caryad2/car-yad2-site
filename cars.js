@@ -236,13 +236,6 @@ window.CARS = [
     photos: ['kia-sportage-1.jpg', 'kia-sportage-2.jpg', 'kia-sportage-3.jpg', 'kia-sportage-4.jpg', 'kia-sportage-5.jpg', 'kia-sportage-6.jpg', 'kia-sportage-7.jpg', 'kia-sportage-8.jpg', 'kia-sportage-9.jpg', 'kia-sportage-10.jpg']
   },
   {
-    id: 'alfa-giulietta-pearl', type: 'car', brand: 'alfa', model: 'ג׳ולייטה QV MONZA', price: 37900,
-    year: 2015, km: 155000, engine: '1750 טורבו', gear: 'אוטומט', color: 'פנינה', test: 'חודש 3',
-    tag: 'תלתן ירוק',
-    extras: ['240 כ״ס', 'רמת גימור QV MONZA', 'מושבי באקט אלקנטרה ועור', '3 מצבי נהיגה', 'צבע פנינה', 'ג׳אנטים מגנזיום', 'שליטה מלאה מההגה', 'שיפטרים להעברת הילוכים'],
-    photos: ['alfa-giulietta-pearl-1.jpg', 'alfa-giulietta-pearl-2.jpg', 'alfa-giulietta-pearl-3.jpg', 'alfa-giulietta-pearl-4.jpg', 'alfa-giulietta-pearl-5.jpg', 'alfa-giulietta-pearl-6.jpg', 'alfa-giulietta-pearl-7.jpg', 'alfa-giulietta-pearl-8.jpg', 'alfa-giulietta-pearl-9.jpg', 'alfa-giulietta-pearl-10.jpg']
-  },
-  {
     id: 'alfa-giulietta', type: 'car', brand: 'alfa', model: 'ג׳ולייטה QV MONZA', price: 37900,
     year: 2014, km: 105000, engine: '1750 טורבו', gear: 'אוטומט', test: 'חודש 3',
     tag: 'תלתן ירוק',
