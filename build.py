@@ -424,8 +424,8 @@ TERMS = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>תקנון האתר ומדיניות פרטיות | קאר יד 2 ראשון לציון</title>
-<meta name="description" content="תקנון השימוש באתר קאר יד 2 ומדיניות הפרטיות.">
+<title>תקנון האתר | קאר יד 2 ראשון לציון</title>
+<meta name="description" content="תקנון השימוש באתר קאר יד 2.">
 <link rel="canonical" href="{SITE}/terms/">
 <link rel="icon" href="../images/logo-black.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -447,7 +447,7 @@ TERMS = f'''<!doctype html>
 </header>
 <main class="wrap section statement">
   <nav class="crumbs" aria-label="פירורי לחם"><a href="../">ראשי</a> › <span>תקנון האתר</span></nav>
-  <h1>תקנון האתר ומדיניות פרטיות</h1>
+  <h1>תקנון האתר</h1>
   <nav class="toc" aria-label="תוכן העניינים">
     <a href="#t1">כללי</a><a href="#t2">המידע על הרכבים</a><a href="#t3">פניות ועסקאות</a><a href="#t4">תשלום ומימון</a>
     <a href="#t5">קנייה וטרייד-אין</a><a href="#t6">פרטיות</a><a href="#t7">קניין רוחני</a><a href="#t8">אחריות</a><a href="#t9">יצירת קשר</a>
@@ -478,13 +478,7 @@ TERMS = f'''<!doctype html>
   <p>פרטים שתשלחו על רכב שאתם מעוניינים למכור או להעביר בטרייד-אין משמשים לבדיקה ראשונית בלבד. כל הצעת מחיר שתינתן לפני בדיקת הרכב במגרש היא הערכה ראשונית, שאינה מחייבת את מי מהצדדים.</p>
 
   <h2 id="t6">6. פרטיות</h2>
-  <ul class="extras">
-    <li><strong>האתר אינו שומר פרטים אישיים.</strong> טפסי האתר אינם נשמרים אצלנו: בלחיצה על "שליחה בוואטסאפ" נפתח צ׳אט עם הפרטים שמילאתם, והם מגיעים אלינו רק אם תבחרו לשלוח את ההודעה.</li>
-    <li>פרטים שתשלחו אלינו בוואטסאפ או בטלפון ישמשו אותנו רק לטיפול בפנייה שלכם, ולא יימסרו לצד שלישי, אלא אם הדבר נדרש לצורך העסקה (למשל מול גורם מממן, בהסכמתכם) או על פי דין.</li>
-    <li>לצורך סטטיסטיקה כללית (כמה ביקרו באתר ובאילו עמודים) אנחנו משתמשים בשירות GoatCounter, שאינו משתמש בעוגיות ואינו מזהה אתכם אישית.</li>
-    <li>הגדרות תפריט הנגישות נשמרות בדפדפן שלכם בלבד, ואינן מועברות אלינו.</li>
-    <li>אתם רשאים לבקש לעיין במידע שמסרתם לנו או למחוק אותו, בפנייה לפרטי הקשר שבסוף התקנון.</li>
-  </ul>
+  <p>האתר אינו שומר פרטים אישיים, ופרטים שתשלחו אלינו ישמשו רק לטיפול בפנייה שלכם. כל הפרטים מופיעים ב<a href="../privacy/">מדיניות הפרטיות</a>.</p>
 
   <h2 id="t7">7. קניין רוחני</h2>
   <p>התמונות, הטקסטים, הלוגו והעיצוב של האתר שייכים לקאר יד 2, ואין להעתיק אותם או לעשות בהם שימוש מסחרי ללא אישור בכתב. סמלי יצרני הרכב המופיעים באתר שייכים לבעליהם, ומוצגים לצורך זיהוי הרכבים בלבד.</p>
@@ -523,12 +517,132 @@ os.makedirs(os.path.join(ROOT, 'terms'), exist_ok=True)
 with open(os.path.join(ROOT, 'terms', 'index.html'), 'w', encoding='utf-8') as f:
     f.write(TERMS)
 
+
+# ===== מדיניות פרטיות =====
+PRIVACY = f'''<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדיניות פרטיות | קאר יד 2 ראשון לציון</title>
+<meta name="description" content="מדיניות הפרטיות של קאר יד 2: איזה מידע נאסף, למה הוא משמש וזכויותיכם.">
+<link rel="canonical" href="{SITE}/privacy/">
+<link rel="icon" href="../images/logo-black.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a href="../" class="brand"><img src="../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
+    <nav aria-label="ניווט ראשי" class="nav">
+      <a href="../">ראשי</a>
+      <a href="../inventory/">כל הרכבים</a>
+      <a href="../#contact">צור קשר</a>
+    </nav>
+    <a class="btn btn-dark pill" href="https://wa.me/{PHONE}" target="_blank" rel="noopener">דברו איתנו בוואטסאפ</a>
+  </div>
+</header>
+<main class="wrap section statement">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="../">ראשי</a> › <span>מדיניות פרטיות</span></nav>
+  <h1>מדיניות פרטיות</h1>
+  <p>הפרטיות שלכם חשובה לנו. במסמך זה מוסבר איזה מידע מגיע אלינו כשאתם משתמשים באתר או פונים אלינו, למה אנחנו משתמשים בו ומה הזכויות שלכם. המדיניות נכתבה בהתאם לחוק הגנת הפרטיות, התשמ״א–1981.</p>
+  <nav class="toc" aria-label="תוכן העניינים">
+    <a href="#p1">מי אנחנו</a><a href="#p2">איזה מידע נאסף</a><a href="#p3">למה הוא משמש</a><a href="#p4">העברה לאחרים</a>
+    <a href="#p5">שמירה ואבטחה</a><a href="#p6">הזכויות שלכם</a><a href="#p7">יצירת קשר</a>
+  </nav>
+
+  <h2 id="p1">1. מי אחראי על המידע</h2>
+  <p>האתר מופעל על ידי קאר יד 2, מגרש רכבים ואופנועים יד שנייה בשמוטקין 1, ראשון לציון. אנחנו האחראים על המידע שנמסר לנו כמתואר במסמך זה.</p>
+
+  <h2 id="p2">2. איזה מידע נאסף</h2>
+  <h3>באתר עצמו – אין הרשמה ואין שמירת פרטים</h3>
+  <ul class="extras">
+    <li>אין באתר הרשמה, חשבון משתמש או רכישה מקוונת.</li>
+    <li><strong>הטפסים באתר אינם נשמרים אצלנו.</strong> כשאתם ממלאים טופס (השארת פרטים, קנייה או טרייד-אין) ולוחצים "שליחה בוואטסאפ", הפרטים רק נכתבים בתוך הודעת וואטסאפ. הם מגיעים אלינו רק אם תבחרו לשלוח את ההודעה.</li>
+  </ul>
+  <h3>נתוני שימוש כלליים</h3>
+  <ul class="extras">
+    <li><strong>סטטיסטיקת ביקורים:</strong> אנחנו משתמשים בשירות GoatCounter כדי לדעת כמה אנשים ביקרו באתר, באילו עמודים ומאיזה סוג מכשיר. השירות אינו משתמש בעוגיות (Cookies), ואינו מיועד לזהות אתכם אישית.</li>
+    <li><strong>אחסון האתר:</strong> האתר מאוחסן בשירות GitHub Pages. כמו כל שרת אינטרנט, ספק האחסון עשוי לרשום נתונים טכניים, כגון כתובת IP, לצורכי אבטחה ותפעול.</li>
+    <li><strong>גופנים:</strong> הגופן באתר נטען משירות Google Fonts, ולכן הדפדפן שלכם פונה לשרתי Google בעת טעינת העמוד.</li>
+    <li><strong>הגדרות נגישות:</strong> ההגדרות שתבחרו בתפריט הנגישות נשמרות בדפדפן שלכם בלבד, ואינן מועברות אלינו.</li>
+  </ul>
+  <h3>מידע שאתם שולחים לנו</h3>
+  <p>כשאתם פונים אלינו בוואטסאפ או בטלפון, מגיעים אלינו הפרטים שבחרתם למסור – למשל שם, מספר טלפון, פרטי רכב שאתם מעוניינים למכור או להחליף, מחיר מבוקש והרכב שמעניין אתכם.</p>
+  <p>אינכם חייבים על פי חוק למסור לנו פרטים. עם זאת, בלי פרטי קשר לא נוכל לחזור אליכם ולטפל בפנייה.</p>
+
+  <h2 id="p3">3. למה אנחנו משתמשים במידע</h2>
+  <ul class="extras">
+    <li>מענה לפנייה שלכם ומסירת מידע על רכבים.</li>
+    <li>מתן הצעת מחיר ראשונית לרכב שתרצו למכור או להעביר בטרייד-אין.</li>
+    <li>תיאום ביקור במגרש, ביצוע עסקה ובדיקת אפשרויות תשלום ומימון.</li>
+    <li>עמידה בחובות שחלות עלינו לפי דין.</li>
+    <li>שיפור האתר, על בסיס נתוני ביקורים כלליים שאינם מזהים.</li>
+  </ul>
+  <p>לא נשלח לכם הודעות פרסום ושיווק בלי שהסכמתם לכך.</p>
+
+  <h2 id="p4">4. העברת מידע לאחרים</h2>
+  <ul class="extras">
+    <li><strong>אנחנו לא מוכרים ולא משכירים מידע אישי.</strong></li>
+    <li>הודעות בוואטסאפ עוברות דרך שירות WhatsApp של חברת Meta, וכפופות למדיניות הפרטיות שלו.</li>
+    <li>אם תבחרו בתשלום דרך מימון, הוראת קבע או כרטיס אשראי, נעביר לגורם המממן או לחברת האשראי את הפרטים הנדרשים לעסקה – רק בהסכמתכם ולצורך העסקה.</li>
+    <li>נמסור מידע לרשויות כאשר הדבר נדרש על פי דין או על פי צו של בית משפט.</li>
+  </ul>
+
+  <h2 id="p5">5. שמירה ואבטחה</h2>
+  <p>אנחנו שומרים מידע אישי רק כל עוד הוא נדרש לטיפול בפנייה ובעסקה, או כל עוד הדין מחייב אותנו לשמור מסמכים. אנחנו נוקטים אמצעים סבירים כדי לשמור על המידע, אך אין מערכת שמוגנת לחלוטין מפני חדירה.</p>
+
+  <h2 id="p6">6. הזכויות שלכם</h2>
+  <ul class="extras">
+    <li><strong>עיון:</strong> לבקש לראות את המידע שנמסר לנו עליכם.</li>
+    <li><strong>תיקון:</strong> לבקש לתקן מידע שאינו נכון, שלם, ברור או מעודכן.</li>
+    <li><strong>מחיקה:</strong> לבקש למחוק מידע שאינו נדרש לנו עוד.</li>
+    <li><strong>הסרה מדיוור:</strong> אם הסכמתם לקבל מאיתנו הודעות, תוכלו לבקש להפסיק בכל עת.</li>
+  </ul>
+  <p>לבקשה כזו פנו אלינו בפרטים שבהמשך, ונטפל בה בהקדם.</p>
+
+  <h2>7. ילדים ובני נוער</h2>
+  <p>האתר מיועד לבגירים. אפשרות התשלום בהוראת קבע זמינה מגיל 18.</p>
+
+  <h2>8. שינויים במדיניות</h2>
+  <p>אנחנו עשויים לעדכן מדיניות זו מעת לעת, למשל כשנוסיף שירות חדש לאתר. הנוסח המעודכן יופיע תמיד בעמוד זה, עם תאריך העדכון.</p>
+
+  <h2 id="p7">9. יצירת קשר בנושא פרטיות</h2>
+  <ul class="extras">
+    <li>אחראי פרטיות: צוות קאר יד 2</li>
+    <li>טלפון ווואטסאפ: <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></li>
+    <li>כתובת: שמוטקין 1, ראשון לציון</li>
+  </ul>
+  <p>ראו גם את <a href="../terms/">תקנון האתר</a>.</p>
+
+  <p class="muted">מדיניות זו עודכנה בתאריך {TODAY}.</p>
+</main>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <img src="../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
+    <div>
+      <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
+    </div>
+  </div>
+</footer>
+<script src="../menu.js"></script>
+</body>
+</html>
+'''
+os.makedirs(os.path.join(ROOT, 'privacy'), exist_ok=True)
+with open(os.path.join(ROOT, 'privacy', 'index.html'), 'w', encoding='utf-8') as f:
+    f.write(PRIVACY)
+
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     f.write(f'  <url><loc>{SITE}/</loc></url>\n')
     f.write(f'  <url><loc>{SITE}/inventory/</loc></url>\n')
     f.write(f'  <url><loc>{SITE}/accessibility/</loc></url>\n')
     f.write(f'  <url><loc>{SITE}/terms/</loc></url>\n')
+    f.write(f'  <url><loc>{SITE}/privacy/</loc></url>\n')
     for c in CARS:
         f.write(f"  <url><loc>{SITE}/cars/{c['id']}/</loc></url>\n")
     for bid in BRAND_IDS:

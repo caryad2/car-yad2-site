@@ -22,7 +22,7 @@
   var foot = document.querySelector('.footer-in > div');
   if (foot) {
     var line = document.createElement('div');
-    line.innerHTML = '<a href="' + ROOT + 'terms/">תקנון האתר</a> · <a href="' + ROOT + 'accessibility/">הצהרת נגישות</a>';
+    line.innerHTML = '<a href="' + ROOT + 'terms/">תקנון האתר</a> · <a href="' + ROOT + 'privacy/">מדיניות פרטיות</a> · <a href="' + ROOT + 'accessibility/">הצהרת נגישות</a>';
     foot.appendChild(line);
   }
 

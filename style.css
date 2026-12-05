@@ -349,3 +349,4 @@ html.a11y-contrast .a11y-list button[aria-pressed="true"]{background:#111!import
 .toc a{background:#f3f3f1;border:1px solid #e2e2de;padding:8px 14px;border-radius:999px;font-size:15px;text-decoration:none!important;min-height:40px;display:inline-flex;align-items:center}
 .toc a:hover{border-color:#111}
 .statement h2{scroll-margin-top:90px}
+.statement h3{font-size:18px;margin:18px 0 6px}
