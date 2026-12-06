@@ -389,3 +389,6 @@ html.a11y-contrast .d-promise{border-color:#ffeb3b!important}
 .form-privacy{margin:0;font-size:14px;line-height:1.55;color:#555}
 .form-privacy a{color:#111;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 html.a11y-contrast .form-privacy a{color:#ffeb3b!important}
+/* פוקוס וקפיצה לסעיפים: לא להיעצר מתחת לפס העליון הדביק או מאחורי כפתור הנגישות הצף (ת"י 5568 / WCAG 2.4.7) */
+html{scroll-padding-top:calc(var(--topbar-h,80px) + 16px);scroll-padding-bottom:96px}
+.statement h2{scroll-margin-top:0}

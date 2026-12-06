@@ -29,6 +29,10 @@
   // טעינת רכיב הנגישות
   var a11y = document.createElement('script'); a11y.src = ROOT + 'a11y.js'; document.body.appendChild(a11y);
 
+  var topbar = document.querySelector('.topbar');
+  var setTop = function () { if (topbar) document.documentElement.style.setProperty('--topbar-h', topbar.offsetHeight + 'px'); };
+  setTop(); window.addEventListener('resize', setTop);
+
   var bar = document.querySelector('.topbar-in');
   if (!bar) return;
 
@@ -47,19 +51,19 @@
   drawer.hidden = true;
   drawer.innerHTML =
     '<div class="side-backdrop" data-close></div>' +
-    '<nav class="side-panel" role="dialog" aria-modal="true" aria-label="תפריט">' +
+    '<div class="side-panel" role="dialog" aria-modal="true" aria-label="תפריט">' +
       '<div class="side-top"><a href="' + ROOT + '" class="brand"><img src="' + ROOT + 'images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>' +
       '<button type="button" class="side-close" data-close aria-label="סגירת תפריט"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
-      '<ul class="side-links">' + items.map(function (it) {
+      '<nav aria-label="תפריט ראשי"><ul class="side-links">' + items.map(function (it) {
         return '<li><a href="' + it[2] + '" data-close>' + svg(it[0]) + '<span>' + it[1] + '</span></a></li>';
-      }).join('') + '</ul>' +
+      }).join('') + '</ul></nav>' +
       '<div class="side-social"><div class="side-label">' + svg('social') + '<span>רשתות חברתיות</span></div>' +
         '<div class="side-social-links">' + SOCIAL.map(function (s) {
           return '<a href="' + s.url + '" target="_blank" rel="noopener">' + s.name + '</a>';
         }).join('') + '</div></div>' +
       '<div class="side-foot"><a class="btn btn-dark" href="https://wa.me/972537720800" target="_blank" rel="noopener">וואטסאפ</a>' +
         '<a class="btn btn-line" href="tel:+972537720800" dir="ltr">053-772-0800</a></div>' +
-    '</nav>';
+    '</div>';
   document.body.appendChild(drawer);
 
   var open = function () {
