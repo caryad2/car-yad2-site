@@ -93,6 +93,8 @@ def page(c):
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../images/logo-black.png">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="קאר יד 2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -206,6 +208,8 @@ def brand_page(bid, cars):
 <meta property="og:image" content="{SITE}/images/cars/{cars[0]['photos'][0]}">
 <meta property="og:url" content="{url}">
 <link rel="icon" href="../../images/logo-black.png">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="קאר יד 2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -274,6 +278,8 @@ INVENTORY = f'''<!doctype html>
 <meta property="og:title" content="כל הרכבים במגרש – קאר יד 2">
 <meta property="og:image" content="{SITE}/images/cars/{CARS[0]['photos'][0]}">
 <link rel="icon" href="../images/logo-black.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="קאר יד 2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -343,6 +349,8 @@ ACCESS = f'''<!doctype html>
 <meta name="description" content="הצהרת הנגישות של אתר קאר יד 2 – התאמות הנגישות שבוצעו באתר ופרטי יצירת קשר בנושא נגישות.">
 <link rel="canonical" href="{SITE}/accessibility/">
 <link rel="icon" href="../images/logo-black.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="קאר יד 2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -428,6 +436,8 @@ TERMS = f'''<!doctype html>
 <meta name="description" content="תקנון השימוש באתר קאר יד 2.">
 <link rel="canonical" href="{SITE}/terms/">
 <link rel="icon" href="../images/logo-black.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="קאר יד 2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -528,6 +538,8 @@ PRIVACY = f'''<!doctype html>
 <meta name="description" content="מדיניות הפרטיות של קאר יד 2: איזה מידע נאסף, למה הוא משמש וזכויותיכם.">
 <link rel="canonical" href="{SITE}/privacy/">
 <link rel="icon" href="../images/logo-black.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="קאר יד 2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
