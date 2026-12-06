@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'bmw-116i-2014', type: 'car', brand: 'bmw', model: '116i PREMIUM', price: 19900,
+    year: 2014, km: 140000, engine: '1600', drive: 'הנעה אחורית', test: 'חודש',
+    extras: ['רמת גימור PREMIUM', '4 מצבי נהיגה', 'מערכת מולטימדיה', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום'],
+    photos: ['bmw-116i-2014-1.jpg', 'bmw-116i-2014-2.jpg', 'bmw-116i-2014-3.jpg', 'bmw-116i-2014-4.jpg', 'bmw-116i-2014-5.jpg', 'bmw-116i-2014-6.jpg', 'bmw-116i-2014-7.jpg', 'bmw-116i-2014-8.jpg', 'bmw-116i-2014-9.jpg', 'bmw-116i-2014-10.jpg']
+  },
+  {
     id: 'kia-sportage-2021', type: 'car', brand: 'kia', model: 'ספורטאז׳ URBAN', price: 79900,
     year: 2021, hand: 1, km: 150000, engine: '1600 טורבו דיזל', gear: 'אוטומט', test: 'חודש 4',
     extras: ['רמת גימור URBAN', 'מערכת מולטימדיה', 'שליטה מלאה מההגה', 'בקרת סטייה מנתיבים', '3 מצבי נהיגה'],
