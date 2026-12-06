@@ -380,3 +380,8 @@ html.a11y-contrast .footer a{color:#ffeb3b!important}
 @media (max-width:560px){.tabbar{display:grid;grid-template-columns:1fr 1fr;border-radius:18px}.tabbar button{border-radius:12px;padding-inline:8px}}
 /* שהכפתור הצף של הנגישות לא יסתיר קישורים בתחתית העמוד */
 .footer{padding-bottom:72px}
+/* התחייבות לתקינות מנוע, גיר ושלדה – בעמוד כל רכב */
+.d-promise{display:flex;align-items:center;gap:10px;margin:0;padding:12px 14px;border:2px solid #111;border-radius:12px;font-size:16px;font-weight:500;line-height:1.4}
+.d-promise svg{flex:none}
+.d-promise strong{font-weight:900}
+html.a11y-contrast .d-promise{border-color:#ffeb3b!important}

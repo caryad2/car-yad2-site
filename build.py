@@ -129,7 +129,8 @@ def page(c):
     <section class="details car-details">
       <div class="d-head"><div>{tag}<h1>{e(n)}</h1></div></div>
       <strong class="d-price">₪{fmt(c['price'])}</strong>
-      <div class="d-perks"><span>מימון</span><span>הוראת קבע מגיל 18</span><span>צ׳קים</span><span>אשראי בתשלומים</span><span>התחייבות בבדיקה לגיר, מנוע ושלדה</span></div>
+      <div class="d-perks"><span>מימון</span><span>הוראת קבע מגיל 18</span><span>צ׳קים</span><span>אשראי בתשלומים</span></div>
+      <p class="d-promise"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>מתחייבים לתקינות <strong>מנוע, גיר ושלדה</strong> בבדיקה לפני הקנייה</span></p>
       <div class="rows">{rws}</div>
       <div><h2 class="sub">אבזור ותוספות</h2><ul class="extras">{extras}</ul></div>
       <div class="row d-actions">
@@ -482,7 +483,7 @@ TERMS = f'''<!doctype html>
   <h2 id="t4">4. תשלום, מימון והתחייבות בבדיקה</h2>
   <ul class="extras">
     <li>אפשרויות התשלום המוצגות באתר – מימון, הוראת קבע (מגיל 18), צ׳קים ותשלומים בכרטיס אשראי – כפופות לאישור הגורם המממן או חברת האשראי, ולתנאים שייקבעו בחוזה.</li>
-    <li>ההתחייבות לתקינות גיר, מנוע ושלדה בבדיקה – תנאיה המלאים יפורטו בחוזה הרכישה.</li>
+    <li>אנחנו מתחייבים לתקינות מנוע, גיר ושלדה בבדיקה לפני הקנייה. תנאי ההתחייבות המלאים יפורטו בחוזה הרכישה.</li>
   </ul>
 
   <h2 id="t5">5. קנייה וטרייד-אין</h2>
