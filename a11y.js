@@ -91,7 +91,7 @@
   panel.addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return;
     if (t.classList.contains('a11y-close')) return close();
-    if (t.classList.contains('a11y-reset')) { state = {}; save(); panel.querySelector('.a11y-reset').focus(); return; }
+    if (t.classList.contains('a11y-reset')) { state = {}; try { localStorage.removeItem(KEY); } catch (x) {} apply(); render(); panel.querySelector('.a11y-reset').focus(); return; }
     var focusSel;
     if (t.hasAttribute('data-zoom')) {
       state.zoom = Math.max(0, Math.min(3, (state.zoom || 0) + Number(t.getAttribute('data-zoom'))));

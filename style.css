@@ -385,3 +385,7 @@ html.a11y-contrast .footer a{color:#ffeb3b!important}
 .d-promise svg{flex:none}
 .d-promise strong{font-weight:900}
 html.a11y-contrast .d-promise{border-color:#ffeb3b!important}
+/* הודעת פרטיות ליד טפסים */
+.form-privacy{margin:0;font-size:14px;line-height:1.55;color:#555}
+.form-privacy a{color:#111;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+html.a11y-contrast .form-privacy a{color:#ffeb3b!important}

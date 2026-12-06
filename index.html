@@ -199,9 +199,10 @@
       </div>
       <form class="form" id="leadForm">
         <h3>השאירו פרטים ונחזור אליכם</h3>
-        <label>שם<input type="text" name="name" required></label>
-        <label>טלפון<input type="tel" name="phone" required></label>
+        <label>שם<input type="text" name="name" autocomplete="name"></label>
+        <label>טלפון *<input type="tel" name="phone" required autocomplete="tel"></label>
         <label>מה אתם מחפשים?<textarea name="msg" rows="3"></textarea></label>
+        <p class="form-privacy"><strong>מה קורה עם הפרטים?</strong> הם נשלחים לקאר יד 2 (שמוטקין 1, ראשון לציון · 053-772-0800) רק כדי שנחזור אליכם לגבי רכב. הלחיצה פותחת את וואטסאפ עם הפרטים, ולכן הם עוברים דרך שירות WhatsApp של חברת Meta כבר בפתיחת הצ׳אט. אלינו הם מגיעים רק כשתלחצו "שלח". מידע יעבור לגורם מממן רק אם תבחרו במימון ובהסכמתכם. אין חובה חוקית למסור את הפרטים, אבל בלי טלפון (*) לא נוכל לחזור אליכם. <a href="privacy/">למדיניות הפרטיות</a></p>
         <button type="submit" class="btn btn-dark">שליחה בוואטסאפ</button>
       </form>
     </div>
@@ -242,6 +243,7 @@
       <label class="trade-only" hidden>איזה רכב מהמגרש מעניין אתכם?<input type="text" name="want" placeholder="למשל: קיה ספורטאז׳"></label>
       <label>שם<input type="text" name="name"></label>
       <label>פרטים נוספים<textarea name="notes" rows="2" placeholder="מצב הרכב, טסט, תוספות..."></textarea></label>
+      <p class="form-privacy"><strong>מה קורה עם הפרטים?</strong> הם נשלחים לקאר יד 2 (שמוטקין 1, ראשון לציון · 053-772-0800) רק כדי לתת לכם הצעה לרכב או לטרייד-אין. הלחיצה פותחת את וואטסאפ עם הפרטים, ולכן הם עוברים דרך שירות WhatsApp של חברת Meta כבר בפתיחת הצ׳אט. אלינו הם מגיעים רק כשתלחצו "שלח". אין חובה חוקית למסור את הפרטים. שדות עם * נדרשים כדי שנוכל לתת הצעה ולחזור אליכם, וכל השאר רשות. <a href="privacy/">למדיניות הפרטיות</a></p>
       <p class="sell-error" id="sellError" role="alert" hidden></p>
       <button type="submit" class="btn btn-dark">שליחה בוואטסאפ</button>
       <p class="muted sell-note" id="sellNote" hidden></p>

@@ -124,7 +124,7 @@
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     track('פנייה-טופס', 'שליחת טופס פרטים');
-    var txt = 'היי, השארתי פרטים באתר:\nשם: ' + form.name.value + '\nטלפון: ' + form.phone.value + (form.msg.value ? '\nמחפש/ת: ' + form.msg.value : '');
+    var txt = 'היי, השארתי פרטים באתר:' + (form.name.value.trim() ? '\nשם: ' + form.name.value.trim() : '') + '\nטלפון: ' + form.phone.value + (form.msg.value ? '\nמחפש/ת: ' + form.msg.value : '');
     window.open(WA + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
   });
 
