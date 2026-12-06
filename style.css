@@ -350,3 +350,33 @@ html.a11y-contrast .a11y-list button[aria-pressed="true"]{background:#111!import
 .toc a:hover{border-color:#111}
 .statement h2{scroll-margin-top:90px}
 .statement h3{font-size:18px;margin:18px 0 6px}
+/* ===== כפתורים לפי תקן נגישות (ת"י 5568 / WCAG AA) ===== */
+/* 1. אזור לחיצה של 44x44 לפחות לכל כפתור וקישור עצמאי */
+.nav a,.crumbs a,.all-link,a.big,.footer a,.toc a,.a11y-statement{display:inline-flex;align-items:center;min-height:44px}
+.crumbs a{padding-inline:4px;min-width:44px;justify-content:center}
+.footer a{padding-inline:2px}
+.a11y-statement{display:flex;justify-content:center}
+.a11y-close{width:44px;height:44px}
+.card-body h3 a{display:block;position:relative}
+.card-body h3 a::after{content:'';position:absolute;inset:-10px 0}
+.tabs button,.tabbar button,.btn-small,.a11y-reset,.a11y-zoom button{min-height:44px;min-width:44px}
+/* 2. גבול כפתור בניגודיות 3:1 לפחות מול הרקע */
+.btn-small,.close,.side-close,.a11y-close,.a11y-reset,.a11y-zoom button,.brand-chips a,.side-social-links a,.toc a{border:1.5px solid #80807b}
+.a11y-list button{border-color:#80807b}
+.brands a,.brands button{border-color:#80807b}
+.tabs,.tabbar{border:1.5px solid #80807b}
+.brands a:hover,.brand-chips a:hover,.side-social-links a:hover,.toc a:hover{border-color:#111}
+/* 3. קישורים בתחתית מסומנים בקו תחתון ולא רק בצבע */
+.footer a,.footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+/* 4. מצב "פעיל" מסומן גם בסימן ✓ ולא רק בצבע */
+.a11y-list button[aria-pressed="true"]::before{content:'✓ ';font-weight:700}
+/* 5. משוב בלחיצה ומצב כבוי */
+button,.btn,[role=button],[role=tab]{touch-action:manipulation}
+button:active:not(:disabled),.btn:active{transform:translateY(1px)}
+button:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){button:active,.btn:active{transform:none}}
+html.a11y-contrast .tabs,html.a11y-contrast .tabbar,html.a11y-contrast .toc a,html.a11y-contrast .brand-chips a,html.a11y-contrast .side-social-links a{border-color:#ffeb3b!important}
+html.a11y-contrast .footer a{color:#ffeb3b!important}
+@media (max-width:560px){.tabbar{display:grid;grid-template-columns:1fr 1fr;border-radius:18px}.tabbar button{border-radius:12px;padding-inline:8px}}
+/* שהכפתור הצף של הנגישות לא יסתיר קישורים בתחתית העמוד */
+.footer{padding-bottom:72px}
