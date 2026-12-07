@@ -52,7 +52,7 @@
   drawer.innerHTML =
     '<div class="side-backdrop" data-close></div>' +
     '<div class="side-panel" role="dialog" aria-modal="true" aria-label="תפריט">' +
-      '<div class="side-top"><a href="' + ROOT + '" class="brand"><img src="' + ROOT + 'images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>' +
+      '<div class="side-top"><a href="' + ROOT + '" class="brand"><img src="' + ROOT + 'images/logo-black-sm.png" width="203" height="156" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>' +
       '<button type="button" class="side-close" data-close aria-label="סגירת תפריט"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
       '<nav aria-label="תפריט ראשי"><ul class="side-links">' + items.map(function (it) {
         return '<li><a href="' + it[2] + '" data-close>' + svg(it[0]) + '<span>' + it[1] + '</span></a></li>';

@@ -6,7 +6,8 @@
   var CARS = (window.CARS || []).map(function (c) {
     return Object.assign({}, c, {
       name: (BRANDS[c.brand] || c.brand) + ' ' + c.model,
-      photos: (c.photos || []).map(function (p) { return ROOT + 'images/cars/' + p; })
+      photos: (c.photos || []).map(function (p) { return ROOT + 'images/cars/' + p; }),
+      md: c.photos && c.photos[0] ? ROOT + 'images/cars/md/' + c.photos[0] : ''
     });
   });
   // סדר אקראי בכל כניסה לאתר
@@ -53,7 +54,7 @@
     var n = c.photos.length;
     return el('article', { 'class': 'card' + (c.sold ? ' sold' : '') }, [
       el('a', { 'class': 'card-photo', href: carUrl(c), 'aria-label': 'לתמונות ופרטים מלאים: ' + c.name }, [
-        el('img', { src: c.photos[0], alt: c.name, loading: 'lazy' }),
+        el('img', { src: c.photos[0], srcset: c.md + ' 800w, ' + c.photos[0] + ' 1400w', sizes: '(max-width: 600px) 92vw, 400px', alt: c.name, loading: 'lazy' }),
         c.tag ? el('span', { 'class': 'chip chip-tag', text: c.tag }) : null,
         c.sold ? el('span', { 'class': 'chip chip-sold', text: 'נמכר' }) : null,
         el('span', { 'class': 'chip chip-more', text: (n > 1 ? n + ' תמונות' : 'תמונה 1') + ' · לפרטים מלאים' })
@@ -73,6 +74,7 @@
   // ===== עמוד ראשי: 15 רכבים בגלילה =====
   var track15 = $('carousel');
   if (track15) {
+    track15.innerHTML = '';   // ה-HTML הסטטי (לסורקים) מוחלף ב-15 רכבים אקראיים
     CARS.slice(0, 15).forEach(function (c) { track15.appendChild(makeCard(c)); });
     var step = function () { var card = track15.querySelector('.card'); return card ? card.getBoundingClientRect().width + 20 : 300; };
     // בעברית (RTL) "הבא" זז שמאלה
@@ -131,6 +133,7 @@
   // ===== לשונית "מותגי רכבים" – כל מותג מוביל לעמוד שלו =====
   var ab = $('aboutBrands');
   if (ab) {
+    ab.innerHTML = '';
     var bc = {};
     CARS.forEach(function (c) { bc[c.brand] = (bc[c.brand] || 0) + 1; });
     Object.keys(bc).sort(function (a, b) { return (BRANDS[a] || a).localeCompare(BRANDS[b] || b, 'he'); }).forEach(function (b) {
@@ -144,9 +147,10 @@
   // ===== לשונית "כל הרכבים שלנו" =====
   var allCars = $('allCars');
   if (allCars) {
+    allCars.innerHTML = '';
     CARS.forEach(function (c) {
       allCars.appendChild(el('a', { 'class': 'mini', href: carUrl(c) }, [
-        el('span', { 'class': 'mini-photo' }, [el('img', { src: c.photos[0], alt: c.name, loading: 'lazy' })]),
+        el('span', { 'class': 'mini-photo' }, [el('img', { src: c.photos[0], srcset: c.md + ' 800w, ' + c.photos[0] + ' 1400w', sizes: '(max-width: 600px) 92vw, 400px', alt: c.name, loading: 'lazy' })]),
         el('span', { 'class': 'mini-body' }, [
           el('strong', { 'class': 'mini-name', text: c.name }),
           el('span', { 'class': 'mini-meta', text: [c.year, kmShort(c.km)].filter(Boolean).join(' · ') }),

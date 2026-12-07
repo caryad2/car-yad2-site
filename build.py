@@ -29,6 +29,173 @@ def wa(text):
     return f'https://wa.me/{PHONE}?text=' + urllib.parse.quote(text)
 
 
+# ===== קידום: תמונות מוקטנות, תמונות שיתוף, תגיות ונתונים מובנים =====
+from PIL import Image, ImageFilter, ImageEnhance, ImageOps
+IMG = os.path.join(ROOT, 'images')
+_dims = {}
+
+
+def dims(rel):
+    """רוחב וגובה של תמונה (נתיב יחסי לתיקיית האתר)."""
+    if rel not in _dims:
+        with Image.open(os.path.join(ROOT, rel)) as im:
+            _dims[rel] = im.size
+    return _dims[rel]
+
+
+def wh(rel):
+    w, h = dims(rel)
+    return f'width="{w}" height="{h}"'
+
+
+def _resize(src, dst, width, quality):
+    # נוצר רק אם חסר. כשמחליפים תמונה של רכב באותו שם – למחוק את הגרסאות המוקטנות שלה
+    if os.path.exists(dst):
+        return
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im).convert('RGB')
+        if im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        im.save(dst, quality=quality, optimize=True, progressive=True)
+
+
+def _og(src, dst, mode):
+    """תמונת שיתוף 1200x630. mode='contain': הרכב כולו, על רקע מטושטש מאותה תמונה. 'cover': חיתוך."""
+    if os.path.exists(dst):
+        return
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    W, H = 1200, 630
+    with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im).convert('RGB')
+        cover = ImageOps.fit(im, (W, H), Image.LANCZOS)
+        if mode == 'cover':
+            out = cover
+        else:
+            out = ImageEnhance.Brightness(cover.filter(ImageFilter.GaussianBlur(28))).enhance(0.55)
+            fg = im.copy(); fg.thumbnail((W, H), Image.LANCZOS)
+            out.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
+        out.save(dst, quality=85, optimize=True, progressive=True)
+
+
+# גרסאות מוקטנות לכל תמונות הרכבים: md לכרטיסים (800), xs לתמונות הממוזערות בגלריה (240)
+_photos = {p for c in CARS for p in c['photos']}
+for sub, width, q in (('md', 800, 80), ('xs', 240, 75)):
+    d = os.path.join(IMG, 'cars', sub)
+    for p in _photos:
+        _resize(os.path.join(IMG, 'cars', p), os.path.join(d, p), width, q)
+    for f in os.listdir(d) if os.path.isdir(d) else []:
+        if f not in _photos:
+            os.remove(os.path.join(d, f))
+# תמונות שיתוף
+_og(os.path.join(IMG, 'lot.jpg'), os.path.join(IMG, 'og', 'site.jpg'), 'cover')
+for c in CARS:
+    _og(os.path.join(IMG, 'cars', c['photos'][0]), os.path.join(IMG, 'og', f"car-{c['id']}.jpg"), 'contain')
+for f in os.listdir(os.path.join(IMG, 'og')):
+    if f.startswith('car-') and f[4:-4] not in {c['id'] for c in CARS}:
+        os.remove(os.path.join(IMG, 'og', f))
+# לוגו בגודל שמוצג בפועל (פי 3 לצגים חדים)
+for src, dst, h in (('logo-black.png', 'logo-black-sm.png', 156), ('logo-white.png', 'logo-white-sm.png', 360)):
+    if not os.path.exists(os.path.join(IMG, dst)):
+        with Image.open(os.path.join(IMG, src)) as im:
+            im = im.convert('RGBA').resize((round(im.width * h / im.height), h), Image.LANCZOS)
+            im.quantize(colors=128, method=Image.Quantize.FASTOCTREE).save(os.path.join(IMG, dst), optimize=True)
+
+LOGO_B = 'images/logo-black-sm.png'
+LOGO_W = 'images/logo-white-sm.png'
+
+
+def logo_header(prefix):
+    return f'<img src="{prefix}{LOGO_B}" {wh(LOGO_B)} alt="לוגו קאר יד 2">'
+
+
+def logo_footer(prefix):
+    return f'<img src="{prefix}{LOGO_W}" {wh(LOGO_W)} alt="לוגו קאר יד 2 – מאז 2018" loading="lazy">'
+
+
+def photo_img(c, prefix, alt, extra=''):
+    """תמונת כרטיס: הדפדפן בוחר בין 800 פיקסלים לגרסה המלאה לפי גודל המסך."""
+    p = c['photos'][0]
+    return (f'<img src="{prefix}images/cars/{p}" srcset="{prefix}images/cars/md/{p} 800w, {prefix}images/cars/{p} {dims("images/cars/" + p)[0]}w" '
+            f'sizes="(max-width: 600px) 92vw, 400px" {wh("images/cars/" + p)} alt="{e(alt)}" loading="lazy"{extra}>')
+
+
+POOL = ['מימון, הוראת קבע מגיל 18, צ׳קים ואשראי בתשלומים.',
+        'מתחייבים לתקינות מנוע, גיר ושלדה בבדיקה לפני הקנייה.',
+        'שמוטקין 1, ראשון לציון.']
+
+
+def fit(text, pool=POOL, lo=120, hi=160):
+    """משלים תיאור לאורך 120–160 תווים, רק במשפטים אמיתיים מהאתר."""
+    for x in pool:
+        if len(text) >= lo:
+            break
+        if len(text) + 1 + len(x) <= hi:
+            text += ' ' + x
+    return text
+
+
+def km_short(km):
+    return f'{int(km / 1000 + 0.5)} אלף ק״מ'
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+
+def crumbs_ld(items):
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
+
+
+SOCIAL = ['https://www.tiktok.com/@car_yad2_israel', 'https://www.instagram.com/car_yad2_israel',
+          'https://www.facebook.com/share/1AUKVzKMPA/']
+DEALER_ID = f'{SITE}/#dealer'
+DEALER = {
+    '@context': 'https://schema.org', '@type': 'AutoDealer', '@id': DEALER_ID,
+    'name': 'קאר יד 2', 'alternateName': 'Car_yad2_israel', 'url': f'{SITE}/',
+    'logo': f'{SITE}/images/logo-black.png', 'image': f'{SITE}/images/lot.jpg',
+    'telephone': '+972-53-772-0800', 'foundingDate': '2018',
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'שמוטקין 1', 'addressLocality': 'ראשון לציון', 'addressCountry': 'IL'},
+    # מוצאי שבת לא נכלל: שעת הפתיחה משתנה לפי צאת השבת, וחסרה שעה מדויקת
+    'openingHoursSpecification': [
+        {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], 'opens': '08:00', 'closes': '20:00'},
+        {'@type': 'OpeningHoursSpecification', 'dayOfWeek': 'Friday', 'opens': '08:00', 'closes': '14:00'}],
+    'paymentAccepted': 'מימון, הוראת קבע, צ׳קים, כרטיס אשראי',
+    'sameAs': SOCIAL,
+}
+
+
+def seo(title, desc, url, og_rel, og_type='website', og_title=None, og_alt='', lds=()):
+    """כל תגיות הקידום של עמוד: תיאור, canonical, שיתוף ונתונים מובנים."""
+    assert len(title) <= 60, (len(title), title)
+    assert 120 <= len(desc) <= 160, (len(desc), desc)
+    w, h = dims(og_rel)
+    return '\n'.join([
+        f'<title>{e(title)}</title>',
+        f'<meta name="description" content="{e(desc)}">',
+        f'<link rel="canonical" href="{url}">',
+        f'<meta property="og:type" content="{og_type}">',
+        '<meta property="og:site_name" content="קאר יד 2">',
+        '<meta property="og:locale" content="he_IL">',
+        f'<meta property="og:title" content="{e(og_title or title)}">',
+        f'<meta property="og:description" content="{e(desc)}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:image" content="{SITE}/{og_rel}">',
+        f'<meta property="og:image:width" content="{w}">',
+        f'<meta property="og:image:height" content="{h}">',
+        f'<meta property="og:image:alt" content="{e(og_alt or og_title or title)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ] + [ld(x) for x in lds])
+
+
+def short_title(*options):
+    for t in options:
+        if len(t) <= 60:
+            return t
+    return options[-1][:60]
+
+
 def rows(c):
     r = [('שנת ייצור', c.get('year')), ('יד', c.get('hand')),
          ('קילומטראז׳', fmt(c['km']) + ' ק״מ' if c.get('km') else None),
@@ -44,11 +211,10 @@ def specs(c):
 
 
 def card(c, prefix):
-    img = f"{prefix}images/cars/{c['photos'][0]}"
     chips = ''.join(f'<span>{e(s)}</span>' for s in specs(c))
     tag = f'<span class="chip chip-tag">{e(c["tag"])}</span>' if c.get('tag') else ''
     return f'''<a class="card card-link" href="{prefix}cars/{c['id']}/">
-  <span class="card-photo"><img src="{img}" alt="{e(name(c))}" loading="lazy">{tag}</span>
+  <span class="card-photo">{photo_img(c, prefix, name(c))}{tag}</span>
   <span class="card-body"><h3>{e(name(c))}</h3><span class="specs">{chips}</span>
   <span class="card-foot"><strong class="price">₪{fmt(c['price'])}</strong><span class="btn btn-line">לפרטים</span></span></span>
 </a>'''
@@ -58,11 +224,18 @@ def page(c):
     n = name(c)
     url = f"{SITE}/cars/{c['id']}/"
     photos = [f"../../images/cars/{p}" for p in c['photos']]
-    desc = ' · '.join(specs(c) + [f"₪{fmt(c['price'])}"])
-    title = f"{n} {c.get('year', '')} – ₪{fmt(c['price'])} | קאר יד 2 ראשון לציון".replace('  ', ' ')
+    yr = f" {c['year']}" if c.get('year') else ''
+    title = short_title(f"{n}{yr} – ₪{fmt(c['price'])} | קאר יד 2 ראשון לציון",
+                        f"{n}{yr} – ₪{fmt(c['price'])} | קאר יד 2", f"{n}{yr} | קאר יד 2")
+    det = [f"יד {c['hand']}" if c.get('hand') else None, f"{fmt(c['km'])} ק״מ" if c.get('km') else None,
+           f"מנוע {c['engine']}" if c.get('engine') else None, c.get('gear')]
+    det = ', '.join(x for x in det if x)
+    desc = fit(f"{n}{yr} למכירה בקאר יד 2 בראשון לציון" + (f": {det}" if det else '') + f". מחיר ₪{fmt(c['price'])}.")
+    N = len(photos)
     thumbs = ''.join(
         f'<button type="button" data-i="{i}" aria-label="תמונה {i + 1}"{" aria-current=\"true\"" if i == 0 else ""}>'
-        f'<img src="{p}" alt="" loading="lazy"></button>' for i, p in enumerate(photos))
+        f'<img src="../../images/cars/xs/{c["photos"][i]}" data-full="{p}" {wh("images/cars/xs/" + c["photos"][i])} '
+        f'alt="{e(n)}{yr} – תמונה {i + 1} מתוך {N}" loading="lazy"></button>' for i, p in enumerate(photos))
     rws = ''.join(f'<div><span>{e(k)}</span><strong>{e(v)}</strong></div>' for k, v in rows(c))
     extras = ''.join(f'<li>{e(x)}</li>' for x in c.get('extras', []))
     tag = f'<span class="tag">{e(c["tag"])}</span>' if c.get('tag') else ''
@@ -73,25 +246,24 @@ def page(c):
     product = {
         '@context': 'https://schema.org', '@type': 'Car', 'name': n,
         'brand': BRANDS.get(c['brand'], c['brand']), 'image': [f"{SITE}/images/cars/{p}" for p in c['photos'][:3]],
-        'url': url, 'offers': {'@type': 'Offer', 'price': c['price'], 'priceCurrency': 'ILS',
-                               'availability': 'https://schema.org/InStock'}}
+        'url': url, 'itemCondition': 'https://schema.org/UsedCondition',
+        'offers': {'@type': 'Offer', 'price': c['price'], 'priceCurrency': 'ILS', 'url': url,
+                   'itemCondition': 'https://schema.org/UsedCondition',
+                   'availability': 'https://schema.org/InStock',
+                   'seller': {'@type': 'AutoDealer', '@id': DEALER_ID, 'name': 'קאר יד 2'}}}
     if c.get('year'): product['vehicleModelDate'] = str(c['year'])
     if c.get('km'): product['mileageFromOdometer'] = {'@type': 'QuantitativeValue', 'value': c['km'], 'unitCode': 'KMT'}
+    if c.get('gear'): product['vehicleTransmission'] = c['gear']
+    crumbs = crumbs_ld([('ראשי', f'{SITE}/'), ('כל הרכבים', f'{SITE}/inventory/'), (n, url)])
+    head = seo(title, desc, url, f"images/og/car-{c['id']}.jpg", og_type='product',
+               og_title=f"{n}{yr} – ₪{fmt(c['price'])}", og_alt=f"{n}{yr}", lds=(product, crumbs))
 
     return f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(n)} למכירה בקאר יד 2, שמוטקין 1 ראשון לציון. {e(desc)}">
-<link rel="canonical" href="{url}">
-<meta property="og:type" content="product">
-<meta property="og:title" content="{e(n)} – ₪{fmt(c['price'])}">
-<meta property="og:description" content="{e(desc)} · קאר יד 2, ראשון לציון">
-<meta property="og:image" content="{SITE}/images/cars/{c['photos'][0]}">
-<meta property="og:url" content="{url}">
-<meta name="twitter:card" content="summary_large_image">
+{head}
 <link rel="icon" href="../../images/logo-black.png">
 <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="קאר יד 2">
@@ -99,12 +271,11 @@ def page(c):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
-<script type="application/ld+json">{json.dumps(product, ensure_ascii=False)}</script>
 </head>
 <body>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a href="../../" class="brand"><img src="../../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
+    <a href="../../" class="brand">{logo_header("../../")}<span>קאר יד 2</span></a>
     <nav aria-label="ניווט ראשי" class="nav">
       <a href="../../inventory/">כל הרכבים</a>
       <a href="../../#payment">תשלום ואחריות</a>
@@ -119,7 +290,7 @@ def page(c):
   <div class="car-layout">
     <section class="gallery car-gallery" aria-label="תמונות">
       <div class="main-photo">
-        <img id="mPhoto" src="{photos[0]}" alt="{e(n)}">
+        <img id="mPhoto" src="{photos[0]}" {wh("images/cars/" + c["photos"][0])} alt="{e(n)}">
         <button type="button" class="arrow prev" id="mPrev" aria-label="התמונה הקודמת"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         <button type="button" class="arrow next" id="mNext" aria-label="התמונה הבאה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <span class="counter" id="mCounter" dir="ltr">1 / {len(photos)}</span>
@@ -151,7 +322,7 @@ def page(c):
 
 <footer class="footer">
   <div class="wrap footer-in">
-    <img src="../../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
+    {logo_footer("../../")}
     <div>
       <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
       <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1AUKVzKMPA/" target="_blank" rel="noopener">Facebook</a></div>
@@ -191,23 +362,32 @@ with open(os.path.join(ROOT, 'brand-logos.js'), 'w', encoding='utf-8') as f:
 def brand_page(bid, cars):
     bn = BRANDS.get(bid, bid)
     url = f"{SITE}/brands/{bid}/"
-    logo = (f'<span class="badge logo brand-hero-logo"><img src="../../images/brands/{LOGOS[bid]}" alt="{e(bn)}"></span>'
+    logo = (f'<span class="badge logo brand-hero-logo"><img src="../../images/brands/{LOGOS[bid]}" {wh("images/brands/" + LOGOS[bid])} alt="{e(bn)}"></span>'
             if bid in LOGOS else f'<span class="badge brand-hero-logo">{e(bn[0])}</span>')
     cards = ''.join(card(x, '../../') for x in cars)
     others = sorted({x['brand'] for x in CARS} - {bid}, key=lambda k: BRANDS.get(k, k))
     chips = ''.join(f'<a href="../{o}/">{e(BRANDS.get(o, o))}</a>' for o in others)
-    word = 'כלי רכב'
+    models = []
+    for x in cars:
+        if x['model'] not in models:
+            models.append(x['model'])
+    base = f"{bn} יד שנייה למכירה בקאר יד 2, שמוטקין 1 ראשון לציון."
+    shown = []
+    room = 160 - 1 - len(POOL[0])   # להשאיר מקום למשפט על אפשרויות התשלום
+    for m_ in models:
+        if len(base) + len(' דגמים במגרש: ' + ', '.join(shown + [m_]) + '.') <= room:
+            shown.append(m_)
+    desc = fit(base + (f" דגמים במגרש: {', '.join(shown)}." if shown else ''),
+               [POOL[0], 'צוות קאר יד 2 זמין לכם אישית.', POOL[1]])
+    title = short_title(f"{bn} יד שנייה למכירה | קאר יד 2 ראשון לציון", f"{bn} יד שנייה | קאר יד 2")
+    head = seo(title, desc, url, f"images/og/car-{cars[0]['id']}.jpg", og_title=f"{bn} יד שנייה – קאר יד 2",
+               og_alt=name(cars[0]), lds=(crumbs_ld([('ראשי', f'{SITE}/'), ('מותגי רכבים', f'{SITE}/#about-brands'), (bn, url)]),))
     return f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(bn)} יד שנייה למכירה | קאר יד 2 ראשון לציון</title>
-<meta name="description" content="כל רכבי {e(bn)} יד שנייה שנמצאים עכשיו בקאר יד 2, שמוטקין 1 ראשון לציון. מימון, הוראת קבע מגיל 18, צ׳קים ואשראי בתשלומים.">
-<link rel="canonical" href="{url}">
-<meta property="og:title" content="{e(bn)} יד שנייה – קאר יד 2">
-<meta property="og:image" content="{SITE}/images/cars/{cars[0]['photos'][0]}">
-<meta property="og:url" content="{url}">
+{head}
 <link rel="icon" href="../../images/logo-black.png">
 <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="קאר יד 2">
@@ -219,7 +399,7 @@ def brand_page(bid, cars):
 <body>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a href="../../" class="brand"><img src="../../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
+    <a href="../../" class="brand">{logo_header("../../")}<span>קאר יד 2</span></a>
     <nav aria-label="ניווט ראשי" class="nav">
       <a href="../../inventory/">כל הרכבים</a>
       <a href="../../#payment">תשלום ואחריות</a>
@@ -241,7 +421,7 @@ def brand_page(bid, cars):
 </main>
 <footer class="footer">
   <div class="wrap footer-in">
-    <img src="../../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
+    {logo_footer("../../")}
     <div>
       <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
       <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1AUKVzKMPA/" target="_blank" rel="noopener">Facebook</a></div>
@@ -267,17 +447,64 @@ for bid in sorted({c['brand'] for c in CARS}):
     BRAND_IDS.append(bid)
 
 
+
+
+# ===== כרטיסים ב-HTML הסטטי (זהים למה ש-app.js בונה; app.js מערבב אותם מחדש בכל כניסה) =====
+WA_BASE = f'https://wa.me/{PHONE}'
+
+
+def js_specs(c):
+    s_ = [c.get('year'), f"יד {c['hand']}" if c.get('hand') else None, km_short(c['km']) if c.get('km') else None,
+          c.get('engine'), c.get('gear')]
+    return [str(x) for x in s_ if x]
+
+
+def js_card(c, root):
+    n = name(c); href = f"{root}cars/{c['id']}/"; k = len(c['photos'])
+    waurl = WA_BASE + '?text=' + urllib.parse.quote(f"היי, אני מתעניין/ת ב{n} שראיתי באתר\n{SITE}/cars/{c['id']}/")
+    chips = (f'<span class="chip chip-tag">{e(c["tag"])}</span>' if c.get('tag') else '') + \
+            ('<span class="chip chip-sold">נמכר</span>' if c.get('sold') else '') + \
+            f'<span class="chip chip-more">{(str(k) + " תמונות") if k > 1 else "תמונה 1"} · לפרטים מלאים</span>'
+    price = 'נמכר' if c.get('sold') else f"₪{fmt(c['price'])}"
+    btn = '' if c.get('sold') else f'<a class="btn btn-dark" href="{e(waurl)}" data-car="{e(n)}" target="_blank" rel="noopener">מעוניין/ת</a>'
+    return (f'<article class="card{" sold" if c.get("sold") else ""}"><a class="card-photo" href="{href}" aria-label="לתמונות ופרטים מלאים: {e(n)}">'
+            f'{photo_img(c, root, n)}{chips}</a><div class="card-body"><h3><a href="{href}">{e(n)}</a></h3>'
+            f'<div class="specs">{"".join(f"<span>{e(x)}</span>" for x in js_specs(c))}</div>'
+            f'<p class="features">{e(" · ".join(c.get("extras", [])))}</p>'
+            f'<div class="card-foot"><strong class="price">{price}</strong>{btn}</div></div></article>')
+
+
+def mini_card(c, root):
+    n = name(c); meta = ' · '.join(str(x) for x in [c.get('year'), km_short(c['km']) if c.get('km') else None] if x)
+    return (f'<a class="mini" href="{root}cars/{c["id"]}/"><span class="mini-photo">{photo_img(c, root, n)}</span>'
+            f'<span class="mini-body"><strong class="mini-name">{e(n)}</strong><span class="mini-meta">{e(meta)}</span>'
+            f'<span class="mini-price">₪{fmt(c["price"])}</span></span></a>')
+
+
+def brand_tiles(root):
+    out = []
+    for b in sorted({c['brand'] for c in CARS}, key=lambda k: BRANDS.get(k, k)):
+        bn = BRANDS.get(b, b)
+        badge = (f'<span class="badge logo"><img src="{root}images/brands/{LOGOS[b]}" {wh("images/brands/" + LOGOS[b])} alt=""></span>'
+                 if b in LOGOS else f'<span class="badge">{e(bn[0])}</span>')
+        out.append(f'<a href="{root}brands/{b}/">{badge}<span class="bname">{e(bn)}</span></a>')
+    return ''.join(out)
+
+
+INV_HEAD = seo('כל הרכבים והאופנועים במגרש | קאר יד 2 ראשון לציון',
+               fit('כל הרכבים והאופנועים יד שנייה שעומדים עכשיו בקאר יד 2, שמוטקין 1 ראשון לציון.'),
+               f'{SITE}/inventory/', 'images/og/site.jpg', og_title='כל הרכבים במגרש – קאר יד 2',
+               og_alt='המגרש של קאר יד 2 בשמוטקין 1, ראשון לציון',
+               lds=(crumbs_ld([('ראשי', f'{SITE}/'), ('כל הרכבים', f'{SITE}/inventory/')]),))
+
+
 # ===== עמוד "כל הרכבים" =====
 INVENTORY = f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>כל הרכבים במגרש – רכבים ואופנועים יד שנייה | קאר יד 2 ראשון לציון</title>
-<meta name="description" content="כל המלאי של קאר יד 2: רכבים ואופנועים יד שנייה בשמוטקין 1, ראשון לציון. מימון, הוראת קבע מגיל 18, צ׳קים ואשראי בתשלומים.">
-<link rel="canonical" href="{SITE}/inventory/">
-<meta property="og:title" content="כל הרכבים במגרש – קאר יד 2">
-<meta property="og:image" content="{SITE}/images/cars/{CARS[0]['photos'][0]}">
+{INV_HEAD}
 <link rel="icon" href="../images/logo-black.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="קאר יד 2">
@@ -289,7 +516,7 @@ INVENTORY = f'''<!doctype html>
 <body data-root="../">
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a href="../" class="brand"><img src="../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
+    <a href="../" class="brand">{logo_header("../")}<span>קאר יד 2</span></a>
     <nav aria-label="ניווט ראשי" class="nav">
       <a href="../">ראשי</a>
       <a href="../#payment">תשלום ואחריות</a>
@@ -310,15 +537,15 @@ INVENTORY = f'''<!doctype html>
       <div class="tabs" role="group" aria-label="סינון לפי סוג" id="tabs"></div>
     </div>
     <h2 class="sub">בחרו יצרן – לחיצה תפתח את כל הרכבים שלו</h2>
-    <div class="brands" role="group" aria-label="סינון לפי יצרן" id="brands"></div>
+    <div class="brands" role="group" aria-label="סינון לפי יצרן" id="brands">{brand_tiles("../")}</div>
     <div class="summary"><span id="summary" aria-live="polite"></span><button type="button" class="btn-small" id="clearBrand" hidden>הצג את כל היצרנים</button></div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid">{"".join(js_card(c, "../") for c in CARS)}</div>
     <div class="empty" id="empty" hidden>אין כרגע כלי רכב מהסוג הזה במלאי – שלחו הודעה ונעדכן אתכם כשמגיע.</div>
   </section>
 </main>
 <footer class="footer">
   <div class="wrap footer-in">
-    <img src="../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
+    {logo_footer("../")}
     <div>
       <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
       <div>car_yad2_israel · <a href="https://www.tiktok.com/@car_yad2_israel" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/car_yad2_israel" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1AUKVzKMPA/" target="_blank" rel="noopener">Facebook</a></div>
@@ -344,14 +571,13 @@ import datetime
 ACCESS_DATE = '06/12/2026'
 TERMS_DATE = '06/12/2026'
 PRIVACY_DATE = '06/12/2026'
+ACCESS_HEAD = seo('הצהרת נגישות | קאר יד 2 ראשון לציון', 'הצהרת הנגישות של אתר קאר יד 2 לפי ת״י 5568 ברמה AA: ההתאמות שבוצעו, תפריט הנגישות, איך נבדק האתר, דרך חלופית לקבלת מידע ופרטי קשר בנושא נגישות.', f'{SITE}/accessibility/', 'images/og/site.jpg', og_title='הצהרת נגישות – קאר יד 2', og_alt='המגרש של קאר יד 2 בשמוטקין 1, ראשון לציון', lds=(crumbs_ld([('ראשי', f'{SITE}/'), ('הצהרת נגישות', f'{SITE}/accessibility/')]),))
 ACCESS = f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>הצהרת נגישות | קאר יד 2 ראשון לציון</title>
-<meta name="description" content="הצהרת הנגישות של אתר קאר יד 2 – התאמות הנגישות שבוצעו באתר ופרטי יצירת קשר בנושא נגישות.">
-<link rel="canonical" href="{SITE}/accessibility/">
+{ACCESS_HEAD}
 <link rel="icon" href="../images/logo-black.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="קאר יד 2">
@@ -363,7 +589,7 @@ ACCESS = f'''<!doctype html>
 <body>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a href="../" class="brand"><img src="../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
+    <a href="../" class="brand">{logo_header("../")}<span>קאר יד 2</span></a>
     <nav aria-label="ניווט ראשי" class="nav">
       <a href="../">ראשי</a>
       <a href="../inventory/">כל הרכבים</a>
@@ -421,7 +647,7 @@ ACCESS = f'''<!doctype html>
 </main>
 <footer class="footer">
   <div class="wrap footer-in">
-    <img src="../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
+    {logo_footer("../")}
     <div>
       <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
     </div>
@@ -437,14 +663,13 @@ with open(os.path.join(ROOT, 'accessibility', 'index.html'), 'w', encoding='utf-
 
 
 # ===== תקנון האתר =====
+TERMS_HEAD = seo('תקנון האתר | קאר יד 2 ראשון לציון', 'תקנון השימוש באתר קאר יד 2: המידע על הרכבים והמחירים, פניות ועסקאות, תשלום ומימון, ההתחייבות לתקינות מנוע, גיר ושלדה, טרייד-אין ויצירת קשר.', f'{SITE}/terms/', 'images/og/site.jpg', og_title='תקנון האתר – קאר יד 2', og_alt='המגרש של קאר יד 2 בשמוטקין 1, ראשון לציון', lds=(crumbs_ld([('ראשי', f'{SITE}/'), ('תקנון האתר', f'{SITE}/terms/')]),))
 TERMS = f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>תקנון האתר | קאר יד 2 ראשון לציון</title>
-<meta name="description" content="תקנון השימוש באתר קאר יד 2.">
-<link rel="canonical" href="{SITE}/terms/">
+{TERMS_HEAD}
 <link rel="icon" href="../images/logo-black.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="קאר יד 2">
@@ -456,7 +681,7 @@ TERMS = f'''<!doctype html>
 <body>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a href="../" class="brand"><img src="../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
+    <a href="../" class="brand">{logo_header("../")}<span>קאר יד 2</span></a>
     <nav aria-label="ניווט ראשי" class="nav">
       <a href="../">ראשי</a>
       <a href="../inventory/">כל הרכבים</a>
@@ -523,7 +748,7 @@ TERMS = f'''<!doctype html>
 </main>
 <footer class="footer">
   <div class="wrap footer-in">
-    <img src="../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
+    {logo_footer("../")}
     <div>
       <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
     </div>
@@ -539,14 +764,13 @@ with open(os.path.join(ROOT, 'terms', 'index.html'), 'w', encoding='utf-8') as f
 
 
 # ===== מדיניות פרטיות =====
+PRIVACY_HEAD = seo('מדיניות פרטיות | קאר יד 2 ראשון לציון', 'מדיניות הפרטיות של קאר יד 2: איזה מידע נאסף באתר ובטפסים, למה הוא משמש, למי הוא עובר, כמה זמן נשמר ואיך מבקשים לעיין בו, לתקן או למחוק אותו.', f'{SITE}/privacy/', 'images/og/site.jpg', og_title='מדיניות פרטיות – קאר יד 2', og_alt='המגרש של קאר יד 2 בשמוטקין 1, ראשון לציון', lds=(crumbs_ld([('ראשי', f'{SITE}/'), ('מדיניות פרטיות', f'{SITE}/privacy/')]),))
 PRIVACY = f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מדיניות פרטיות | קאר יד 2 ראשון לציון</title>
-<meta name="description" content="מדיניות הפרטיות של קאר יד 2: איזה מידע נאסף, למה הוא משמש וזכויותיכם.">
-<link rel="canonical" href="{SITE}/privacy/">
+{PRIVACY_HEAD}
 <link rel="icon" href="../images/logo-black.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="קאר יד 2">
@@ -558,7 +782,7 @@ PRIVACY = f'''<!doctype html>
 <body>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a href="../" class="brand"><img src="../images/logo-black.png" alt="לוגו קאר יד 2"><span>קאר יד 2</span></a>
+    <a href="../" class="brand">{logo_header("../")}<span>קאר יד 2</span></a>
     <nav aria-label="ניווט ראשי" class="nav">
       <a href="../">ראשי</a>
       <a href="../inventory/">כל הרכבים</a>
@@ -655,7 +879,7 @@ PRIVACY = f'''<!doctype html>
 </main>
 <footer class="footer">
   <div class="wrap footer-in">
-    <img src="../images/logo-white.png" alt="לוגו קאר יד 2 – מאז 2018">
+    {logo_footer("../")}
     <div>
       <div>© קאר יד 2 · שמוטקין 1, ראשון לציון · <a href="tel:+{PHONE}" dir="ltr">053-772-0800</a></div>
     </div>
@@ -668,6 +892,31 @@ PRIVACY = f'''<!doctype html>
 os.makedirs(os.path.join(ROOT, 'privacy'), exist_ok=True)
 with open(os.path.join(ROOT, 'privacy', 'index.html'), 'w', encoding='utf-8') as f:
     f.write(PRIVACY)
+
+
+
+# ===== עמוד הבית (index.html נערך ידנית; build.py ממלא רק את האזורים המסומנים) =====
+import re as _re
+HOME_HEAD = seo('קאר יד 2 – מגרש רכבים יד שנייה בראשון לציון',
+                'קאר יד 2 – מגרש רכבים ואופנועים יד שנייה בשמוטקין 1, ראשון לציון, מאז 2018. קנייה, מכירה וטרייד-אין, מימון והתחייבות לתקינות מנוע, גיר ושלדה.',
+                f'{SITE}/', 'images/og/site.jpg', og_alt='המגרש של קאר יד 2 בשמוטקין 1, ראשון לציון', lds=(DEALER,))
+home_path = os.path.join(ROOT, 'index.html')
+home = open(home_path, encoding='utf-8').read()
+
+
+def fill(src, key, content):
+    a, b = f'<!--{key}-->', f'<!--/{key}-->'
+    assert src.count(a) == 1 and src.count(b) == 1, key
+    return _re.sub(_re.escape(a) + '.*?' + _re.escape(b), lambda m: a + content + b, src, flags=_re.S)
+
+
+home = fill(home, 'seo', '\n' + HOME_HEAD + '\n')
+home = fill(home, 'carousel', ''.join(js_card(c, '') for c in CARS[:15]))
+home = fill(home, 'aboutBrands', brand_tiles(''))
+home = fill(home, 'allCars', ''.join(mini_card(c, '') for c in CARS))
+home = fill(home, 'logo', logo_header(''))
+home = fill(home, 'flogo', logo_footer(''))
+open(home_path, 'w', encoding='utf-8').write(home)
 
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

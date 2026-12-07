@@ -2,7 +2,7 @@
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('#mThumbs button'));
   var photo = document.getElementById('mPhoto');
   var counter = document.getElementById('mCounter');
-  var srcs = thumbs.map(function (b) { return b.querySelector('img').getAttribute('src'); });
+  var srcs = thumbs.map(function (b) { var im = b.querySelector('img'); return im.getAttribute('data-full') || im.getAttribute('src'); });
   var i = 0, n = srcs.length;
 
   function show(k) {
@@ -66,7 +66,7 @@
       var name = (B[c.brand] || c.brand) + ' ' + c.model;
       var specs = [c.year, c.hand ? 'יד ' + c.hand : null, c.km ? Math.round(c.km / 1000) + ' אלף ק״מ' : null, c.engine, c.gear].filter(Boolean);
       return '<a class="card card-link" href="../../cars/' + esc(c.id) + '/">' +
-        '<span class="card-photo"><img src="../../images/cars/' + esc(c.photos[0]) + '" alt="' + esc(name) + '" loading="lazy">' +
+        '<span class="card-photo"><img src="../../images/cars/' + esc(c.photos[0]) + '" srcset="../../images/cars/md/' + esc(c.photos[0]) + ' 800w, ../../images/cars/' + esc(c.photos[0]) + ' 1400w" sizes="(max-width: 600px) 92vw, 400px" alt="' + esc(name) + '" loading="lazy">' +
         (c.tag ? '<span class="chip chip-tag">' + esc(c.tag) + '</span>' : '') + '</span>' +
         '<span class="card-body"><h3>' + esc(name) + '</h3><span class="specs">' +
         specs.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</span>' +
