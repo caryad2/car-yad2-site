@@ -250,13 +250,6 @@ window.CARS = [
              'alfa-giulietta-6.jpg', 'alfa-giulietta-7.jpg', 'alfa-giulietta-8.jpg', 'alfa-giulietta-9.jpg', 'alfa-giulietta-10.jpg']
   },
   {
-    id: 'nissan-xtrail', type: 'car', brand: 'nissan', model: 'אקסטרייל TEKNA', price: 59900,
-    year: 2018, hand: 1, km: 120000, engine: '1600 טורבו דיזל', test: 'חודש 4',
-    extras: ['רמת גימור TEKNA', '7 מקומות ישיבה', 'גג פנורמי נפתח', 'מושבי עור חשמליים', 'חימום וקירור במושבים', 'מערכת מולטימדיה'],
-    photos: ['nissan-xtrail-1.jpg', 'nissan-xtrail-2.jpg', 'nissan-xtrail-3.jpg', 'nissan-xtrail-4.jpg', 'nissan-xtrail-5.jpg',
-             'nissan-xtrail-6.jpg', 'nissan-xtrail-7.jpg', 'nissan-xtrail-8.jpg', 'nissan-xtrail-9.jpg', 'nissan-xtrail-10.jpg']
-  },
-  {
     id: 'hyundai-santafe', type: 'car', brand: 'hyundai', model: 'סנטה פה EXECUTIVE', price: 13900,
     year: 2008, hand: 2, km: 200000, engine: '2700 בנזין', drive: '4X4 עם נעילה', test: 'חודש 3',
     extras: ['רמת גימור EXECUTIVE – הכי מפואר', '7 מקומות', 'כסאות חשמליים', 'מזגן מפוצל', 'סאנרוף', 'שליטה מלאה מההגה', 'מערכת מולטימדיה'],
