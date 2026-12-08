@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'lexus-gs300-2008', type: 'car', brand: 'lexus', model: 'GS300 PREMIUM', price: 18900,
+    year: 2008, km: 230000, engine: '3000', drive: 'הנעה אחורית', test: 'חודש 3',
+    extras: ['רמת גימור PREMIUM', 'בולמים אדפטיביים', 'מצלמת רוורס', 'שליטה מלאה מההגה', 'חימום וקירור במושבים', 'מושבי עור חשמליים עם זכרונות', 'סאנרוף', 'ג׳אנטים מגנזיום', 'בקרת שיוט'],
+    photos: ['lexus-gs300-2008-1.jpg', 'lexus-gs300-2008-2.jpg', 'lexus-gs300-2008-3.jpg', 'lexus-gs300-2008-4.jpg', 'lexus-gs300-2008-5.jpg', 'lexus-gs300-2008-6.jpg', 'lexus-gs300-2008-7.jpg', 'lexus-gs300-2008-8.jpg', 'lexus-gs300-2008-9.jpg', 'lexus-gs300-2008-10.jpg']
+  },
+  {
     id: 'bmw-116i-2014', type: 'car', brand: 'bmw', model: '116i PREMIUM', price: 19900,
     year: 2014, km: 140000, engine: '1600', drive: 'הנעה אחורית', test: 'חודש',
     extras: ['רמת גימור PREMIUM', '4 מצבי נהיגה', 'מערכת מולטימדיה', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום'],
