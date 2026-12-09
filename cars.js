@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'ktm-790duke-2020', type: 'moto', brand: 'ktm', model: '790 DUKE', price: 21900,
+    year: 2020, hand: '01', km: 37000, engine: '790',
+    extras: ['דגם מפואר', 'מסך TFT', '4 מצבי נהיגה', 'קוויקשיפטר למעלה ולמטה', '2 צמיגים חדשים', 'בקרת החלקה', 'בקרת ווילי', 'משאבות ברמבו'],
+    photos: ['ktm-790duke-2020-1.jpg', 'ktm-790duke-2020-2.jpg', 'ktm-790duke-2020-3.jpg', 'ktm-790duke-2020-4.jpg', 'ktm-790duke-2020-5.jpg', 'ktm-790duke-2020-6.jpg']
+  },
+  {
     id: 'lexus-gs300-2008', type: 'car', brand: 'lexus', model: 'GS300 PREMIUM', price: 18900,
     year: 2008, km: 230000, engine: '3000', drive: 'הנעה אחורית', test: 'חודש 3',
     extras: ['רמת גימור PREMIUM', 'בולמים אדפטיביים', 'מצלמת רוורס', 'שליטה מלאה מההגה', 'חימום וקירור במושבים', 'מושבי עור חשמליים עם זכרונות', 'סאנרוף', 'ג׳אנטים מגנזיום', 'בקרת שיוט'],
