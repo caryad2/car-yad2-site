@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'peugeot-208-2017', type: 'car', brand: 'peugeot', model: '208 PUREACTIVE', price: 16900,
+    year: 2017, hand: '03', km: 180000, engine: '1200 טורבו', gear: 'אוטומט', test: 'חודש 3',
+    extras: ['רמת גימור PUREACTIVE', 'מערכת מולטימדיה', 'מזגן קור חום'],
+    photos: ['peugeot-208-2017-1.jpg', 'peugeot-208-2017-2.jpg', 'peugeot-208-2017-3.jpg', 'peugeot-208-2017-4.jpg', 'peugeot-208-2017-5.jpg', 'peugeot-208-2017-6.jpg', 'peugeot-208-2017-7.jpg', 'peugeot-208-2017-8.jpg', 'peugeot-208-2017-9.jpg', 'peugeot-208-2017-10.jpg']
+  },
+  {
     id: 'ktm-790duke-2020', type: 'moto', brand: 'ktm', model: '790 DUKE', price: 21900,
     year: 2020, hand: '01', km: 37000, engine: '790',
     extras: ['דגם מפואר', 'מסך TFT', '4 מצבי נהיגה', 'קוויקשיפטר למעלה ולמטה', '2 צמיגים חדשים', 'בקרת החלקה', 'בקרת ווילי', 'משאבות ברמבו'],
