@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'hyundai-i30-2012', type: 'car', brand: 'hyundai', model: 'i30 PREMIUM', price: 24900,
+    year: 2012, km: 200000, engine: '1600', gear: 'אוטומט', test: 'חודש 2',
+    extras: ['רמת גימור PREMIUM', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום', 'ריפודים חדשים', 'גג פנורמי נפתח'],
+    photos: ['hyundai-i30-2012-1.jpg', 'hyundai-i30-2012-2.jpg', 'hyundai-i30-2012-3.jpg', 'hyundai-i30-2012-4.jpg', 'hyundai-i30-2012-5.jpg', 'hyundai-i30-2012-6.jpg', 'hyundai-i30-2012-7.jpg', 'hyundai-i30-2012-8.jpg', 'hyundai-i30-2012-9.jpg', 'hyundai-i30-2012-10.jpg']
+  },
+  {
     id: 'audi-a1-2017', type: 'car', brand: 'audi', model: 'A1', price: 49900,
     year: 2017, km: 160000, engine: '1000 טורבו', gear: 'אוטומט', test: 'חודש 4',
     extras: ['צורה חדשה מתיחת פנים', '3 מצבי נהיגה', 'מערכת מולטימדיה', 'ג׳אנטים מגנזיום', 'שליטה מלאה מההגה'],
