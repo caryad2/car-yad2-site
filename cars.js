@@ -247,12 +247,6 @@ window.CARS = [
     photos: ['suzuki-vitara-1.jpg', 'suzuki-vitara-2.jpg', 'suzuki-vitara-3.jpg', 'suzuki-vitara-4.jpg', 'suzuki-vitara-5.jpg', 'suzuki-vitara-6.jpg', 'suzuki-vitara-7.jpg', 'suzuki-vitara-8.jpg', 'suzuki-vitara-9.jpg']
   },
   {
-    id: 'kia-sportage', type: 'car', brand: 'kia', model: 'ספורטאז׳ URBAN', price: 59900,
-    year: 2019, hand: 2, km: 138000, engine: '2000', gear: 'אוטומט', test: 'חודש 2',
-    extras: ['רמת גימור URBAN', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום', 'מערכת מולטימדיה'],
-    photos: ['kia-sportage-1.jpg', 'kia-sportage-2.jpg', 'kia-sportage-3.jpg', 'kia-sportage-4.jpg', 'kia-sportage-5.jpg', 'kia-sportage-6.jpg', 'kia-sportage-7.jpg', 'kia-sportage-8.jpg', 'kia-sportage-9.jpg', 'kia-sportage-10.jpg']
-  },
-  {
     id: 'alfa-giulietta', type: 'car', brand: 'alfa', model: 'ג׳ולייטה QV MONZA', price: 37900,
     year: 2014, km: 105000, engine: '1750 טורבו', gear: 'אוטומט', test: 'חודש 3',
     tag: 'תלתן ירוק',
