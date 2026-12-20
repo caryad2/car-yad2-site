@@ -262,13 +262,6 @@ window.CARS = [
              'hyundai-santafe-6.jpg', 'hyundai-santafe-7.jpg', 'hyundai-santafe-8.jpg', 'hyundai-santafe-9.jpg', 'hyundai-santafe-10.jpg']
   },
   {
-    id: 'hyundai-i30', type: 'car', brand: 'hyundai', model: 'i30 פרימיום', price: 17900,
-    year: 2013, km: 151000, engine: '1600', gear: 'אוטומט',
-    extras: ['רמת גימור PREMIUM', 'מערכת מולטימדיה', 'שליטה מלאה מההגה', 'גג פנורמי כפול'],
-    photos: ['hyundai-i30-1.jpg', 'hyundai-i30-2.jpg', 'hyundai-i30-3.jpg', 'hyundai-i30-4.jpg', 'hyundai-i30-5.jpg',
-             'hyundai-i30-6.jpg', 'hyundai-i30-7.jpg', 'hyundai-i30-8.jpg', 'hyundai-i30-9.jpg', 'hyundai-i30-10.jpg']
-  },
-  {
     id: 'vw-scirocco', type: 'car', brand: 'vw', model: 'שירוקו', price: 33900,
     year: 2009, km: 150000, engine: '1400', gear: 'אוטומט', color: 'ירוק מיוחד', test: 'חודש 4',
     tag: 'הכי נדירה בארץ',
