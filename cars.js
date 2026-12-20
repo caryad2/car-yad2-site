@@ -20,12 +20,6 @@ window.CARS = [
     photos: ['hyundai-i30-2012-1.jpg', 'hyundai-i30-2012-2.jpg', 'hyundai-i30-2012-3.jpg', 'hyundai-i30-2012-4.jpg', 'hyundai-i30-2012-5.jpg', 'hyundai-i30-2012-6.jpg', 'hyundai-i30-2012-7.jpg', 'hyundai-i30-2012-8.jpg', 'hyundai-i30-2012-9.jpg', 'hyundai-i30-2012-10.jpg']
   },
   {
-    id: 'audi-a1-2017', type: 'car', brand: 'audi', model: 'A1', price: 49900,
-    year: 2017, km: 160000, engine: '1000 טורבו', gear: 'אוטומט', test: 'חודש 4',
-    extras: ['צורה חדשה מתיחת פנים', '3 מצבי נהיגה', 'מערכת מולטימדיה', 'ג׳אנטים מגנזיום', 'שליטה מלאה מההגה'],
-    photos: ['audi-a1-2017-1.jpg', 'audi-a1-2017-2.jpg', 'audi-a1-2017-3.jpg', 'audi-a1-2017-4.jpg', 'audi-a1-2017-5.jpg', 'audi-a1-2017-6.jpg', 'audi-a1-2017-7.jpg', 'audi-a1-2017-8.jpg', 'audi-a1-2017-9.jpg', 'audi-a1-2017-10.jpg']
-  },
-  {
     id: 'peugeot-208-2017', type: 'car', brand: 'peugeot', model: '208 PUREACTIVE', price: 16900,
     year: 2017, hand: '03', km: 180000, engine: '1200 טורבו', gear: 'אוטומט', test: 'חודש 3',
     extras: ['רמת גימור PUREACTIVE', 'מערכת מולטימדיה', 'מזגן קור חום'],
