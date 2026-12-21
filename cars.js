@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'nissan-note-2015', type: 'car', brand: 'nissan', model: 'נוט ACTIVE', price: 19900,
+    year: 2015, hand: '03', km: 180000, engine: '1200', gear: 'אוטומט', test: 'חודש 7',
+    extras: ['רמת גימור ACTIVE', 'צורה חדשה מתיחת פנים', 'ג׳אנטים מגנזיום', 'שליטה מלאה מההגה', '2 מצבי נהיגה'],
+    photos: ['nissan-note-2015-1.jpg', 'nissan-note-2015-2.jpg', 'nissan-note-2015-3.jpg', 'nissan-note-2015-4.jpg', 'nissan-note-2015-5.jpg', 'nissan-note-2015-6.jpg', 'nissan-note-2015-7.jpg', 'nissan-note-2015-8.jpg', 'nissan-note-2015-9.jpg', 'nissan-note-2015-10.jpg']
+  },
+  {
     id: 'toyota-corolla-2008', type: 'car', brand: 'toyota', model: 'קורולה SUN', price: 9900,
     year: 2008, engine: '1600', gear: 'רובוטי', test: 'שנה מלאה',
     extras: ['רמת גימור SUN', '124 כח סוס', 'שליטה מההגה', 'ריפודי עור חדשים', 'מערכת מולטימדיה'],
