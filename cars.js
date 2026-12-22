@@ -14,6 +14,12 @@ window.BRANDS = {
 
 window.CARS = [
   {
+    id: 'bmw-118i-2015', type: 'car', brand: 'bmw', model: '118i PREMIUM', price: 29900,
+    year: 2015, hand: '04', km: 190000, engine: '1600 טורבו', test: 'חודש 3',
+    extras: ['רמת גימור PREMIUM', 'צורה חדשה מתיחת פנים', 'ג׳אנטים M', 'פנסי לד אנג׳ל', '4 מצבי נהיגה', 'מערכת מולטימדיה משודרגת', 'שליטה מלאה מההגה', 'מושבי אלקנטרה'],
+    photos: ['bmw-118i-2015-1.jpg', 'bmw-118i-2015-2.jpg', 'bmw-118i-2015-3.jpg', 'bmw-118i-2015-4.jpg', 'bmw-118i-2015-5.jpg', 'bmw-118i-2015-6.jpg', 'bmw-118i-2015-7.jpg', 'bmw-118i-2015-8.jpg', 'bmw-118i-2015-9.jpg', 'bmw-118i-2015-10.jpg']
+  },
+  {
     id: 'nissan-note-2015', type: 'car', brand: 'nissan', model: 'נוט ACTIVE', price: 19900,
     year: 2015, hand: '03', km: 180000, engine: '1200', gear: 'אוטומט', test: 'חודש 7',
     extras: ['רמת גימור ACTIVE', 'צורה חדשה מתיחת פנים', 'ג׳אנטים מגנזיום', 'שליטה מלאה מההגה', '2 מצבי נהיגה'],
