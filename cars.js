@@ -26,12 +26,6 @@ window.CARS = [
     photos: ['nissan-note-2015-1.jpg', 'nissan-note-2015-2.jpg', 'nissan-note-2015-3.jpg', 'nissan-note-2015-4.jpg', 'nissan-note-2015-5.jpg', 'nissan-note-2015-6.jpg', 'nissan-note-2015-7.jpg', 'nissan-note-2015-8.jpg', 'nissan-note-2015-9.jpg', 'nissan-note-2015-10.jpg']
   },
   {
-    id: 'toyota-corolla-2008', type: 'car', brand: 'toyota', model: 'קורולה SUN', price: 9900,
-    year: 2008, engine: '1600', gear: 'רובוטי', test: 'שנה מלאה',
-    extras: ['רמת גימור SUN', '124 כח סוס', 'שליטה מההגה', 'ריפודי עור חדשים', 'מערכת מולטימדיה'],
-    photos: ['toyota-corolla-2008-1.jpg', 'toyota-corolla-2008-2.jpg', 'toyota-corolla-2008-3.jpg', 'toyota-corolla-2008-4.jpg', 'toyota-corolla-2008-5.jpg', 'toyota-corolla-2008-6.jpg', 'toyota-corolla-2008-7.jpg', 'toyota-corolla-2008-8.jpg', 'toyota-corolla-2008-9.jpg', 'toyota-corolla-2008-10.jpg']
-  },
-  {
     id: 'hyundai-i30-2012', type: 'car', brand: 'hyundai', model: 'i30 PREMIUM', price: 24900,
     year: 2012, km: 200000, engine: '1600', gear: 'אוטומט', test: 'חודש 2',
     extras: ['רמת גימור PREMIUM', 'שליטה מלאה מההגה', 'ג׳אנטים מגנזיום', 'ריפודים חדשים', 'גג פנורמי נפתח'],
